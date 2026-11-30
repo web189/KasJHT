@@ -40,3 +40,16 @@ Otomatis di Windows XP-8 / PC spek rendah. Paksa: tambahkan ?lite=1 di alamat, m
 - `modern-2026.css`: blok "v4" di akhir file. Di layar < 900px urutan jadi: grafik KAS-IDX, lalu kartu Saldo akhir / Kas masuk / Kas keluar. PC (>= 900px) tetap: saldo kiri, grafik kanan.
 - `sw.js`: VERSION jadi d2026pc04 supaya semua perangkat memuat versi baru.
 - Kembali ke susunan sebelumnya: hapus blok v4 dari modern-2026.css.
+
+## v5 — Grafik KAS-IDX premium (mengikuti gambar referensi)
+- `app.js`: hanya fungsi gambar `drawHeroChart` (+ helper `kxSmooth`, `kxTicks`) dan markup kartu grafik. Generator candle, data, interval harga 0,8 dtk, animasi geser/masuk, dan pembaruan harga TIDAK diubah.
+- Baru: sumbu harga kanan, garis tren biru halus + area, tag harga terakhir berwarna hijau/merah, baris H/L, chip rentang waktu (1D–ALL, mengatur jumlah candle yang tampil) dan tombol tampil/sembunyi garis tren.
+- `modern-2026.css`: aturan grafik lama (v3 dkk.) diganti satu blok "v5" di akhir file dengan token warna `--kx-*` terpisah untuk terang & gelap.
+- `sw.js`: VERSION d2026pc06. Tidak ada file/dependensi baru.
+- Kembali ke versi lama: pulihkan app.js, modern-2026.css, sw.js dari v4.
+
+## v6 — Perbaikan "FIRESTORE INTERNAL ASSERTION FAILED: Unexpected state"
+- Penyebab: cache lokal Firestore (IndexedDB multi-tab) rusak/terkunci di browser/WebView tertentu; error muncul saat memuat data sehingga fallback lama tidak jalan.
+- `app.js`: bila error itu terjadi, aplikasi otomatis menghapus cache Firestore lokal dan memuat ulang (data asli tetap aman di server). Bila masih gagal, percobaan ke-2 memakai cache memori. Maksimal 2 kali, tanpa loop. Tombol "Coba lagi" pada layar error kini juga mereset cache.
+- `fb.js`: hanya 1 baris init — memakai cache memori bila penanda `kasjht:nopersist` aktif. Struktur data, login, dan realtime tidak berubah.
+- `sw.js`: VERSION d2026pc07.

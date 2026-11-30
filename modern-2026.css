@@ -92,7 +92,6 @@ body .hero-stamp{
 @media (min-width:900px){
   body .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:stretch}
   body .hero-grid .saldo-strip{order:-1;min-height:330px}
-  body .hero-grid .hero-chart{height:auto;min-height:330px}
 }
 
 /* Plakat saldo: bingkai emas bergradasi */
@@ -134,17 +133,6 @@ body .saldo-col.out .saldo-label:before{
   vertical-align:1px;background:var(--forest);box-shadow:0 0 0 3px rgba(var(--forest-rgb),.2);
 }
 body .saldo-col.out .saldo-label:before{background:var(--rust);box-shadow:0 0 0 3px rgba(var(--rust-rgb),.2)}
-
-/* Grafik KAS-IDX: lebih tenang, sejajar tinggi dengan plakat */
-body .hero-chart{
-  border-radius:var(--m-r-hero);border:1px solid var(--m-line);
-  background:
-    repeating-linear-gradient(0deg,transparent 0 55px,rgba(var(--ink-rgb),.035) 55px 56px),
-    linear-gradient(180deg,var(--bg-elev),var(--bg-elev-2));
-  box-shadow:none;
-}
-body .hero-chart-tag,body .hero-chart-price{background:rgba(var(--bg-elev-r),var(--bg-elev-g),var(--bg-elev-b),.8);border-color:var(--m-line)}
-body .hcp-val{font-family:var(--font-display);font-weight:800;letter-spacing:-.03em}
 
 /* Tombol tampilkan nominal: pil kecil, rata kanan */
 body .money-toggle-btn{
@@ -239,7 +227,6 @@ body .hero-grid>.saldo-strip{animation-delay:.04s}
   body .saldo-col.final .saldo-fig{font-size:clamp(40px,12.5vw,54px)}
   body .saldo-col{padding:16px 22px}
   body .saldo-col.in .saldo-fig,body .saldo-col.out .saldo-fig{font-size:20px}
-  body .hero-chart{height:190px;border-radius:24px}
   body .money-toggle-btn{width:100%;margin:12px 0 0}
   body .panel{padding:20px 16px;margin-top:16px;border-radius:24px}
   body .panel-head h3{font-size:18.5px}
@@ -330,7 +317,6 @@ body .hero-grid>.saldo-strip{animation-delay:.04s}
   body .hero:has(.hero-grid)>.hero-grid{grid-column:1/-1;grid-row:2;margin-top:26px;
     grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:var(--d-gap)}
   body .hero:has(.hero-grid)>.hero-grid .saldo-strip{min-height:340px}
-  body .hero:has(.hero-grid)>.hero-grid .hero-chart{min-height:340px}
   body .hero:has(.hero-grid)>.panel-ledger{grid-column:1;grid-row:3;margin-top:var(--d-gap)}
   body .hero:has(.hero-grid)>.panel:not(.panel-ledger){
     grid-column:2;grid-row:3;margin-top:var(--d-gap)!important;position:sticky;top:132px}
@@ -342,8 +328,6 @@ body .hero-grid>.saldo-strip{animation-delay:.04s}
   body .hero-grid .saldo-fig{font-size:clamp(24px,2vw,32px)}
   body .hero-grid .saldo-col.in{background:linear-gradient(135deg,rgba(var(--forest-rgb),.12),transparent 70%)}
   body .hero-grid .saldo-col.out{background:linear-gradient(135deg,rgba(var(--rust-rgb),.12),transparent 70%)}
-  body .hero-chart-tag{font-size:12.5px;padding:7px 14px}
-  body .hcp-val{font-size:clamp(28px,2.2vw,38px)}
 
   /* Panel */
   body .panel{padding:28px 32px}
@@ -409,8 +393,7 @@ body .hero-grid>.saldo-strip{animation-delay:.04s}
 @media (min-width:1600px){
   :root{--d-pad:56px;--d-gap:28px}
   body .hero:has(.hero-grid){grid-template-columns:minmax(0,1fr) minmax(480px,32%)}
-  body .hero:has(.hero-grid)>.hero-grid .saldo-strip,
-  body .hero:has(.hero-grid)>.hero-grid .hero-chart{min-height:380px}
+  body .hero:has(.hero-grid)>.hero-grid .saldo-strip{min-height:380px}
   body table.excel tbody td{font-size:15px}
 }
 /* Laptop 1024–1279: rapatkan sedikit */
@@ -495,50 +478,6 @@ body.money-revealed .money-toggle-btn:after{
    Selector diulang (.x.x) hanya untuk menaikkan prioritas — tanpa :has,
    jadi tetap aman di Chrome lama / Windows 7.
    ===================================================================== */
-:root{--hc-head:58px}
-
-/* ---------- GRAFIK KAS-IDX (semua layar) ---------- */
-body .hero-grid.hero-grid .hero-chart.hero-chart{
-  height:340px;height:clamp(310px,46svh,410px);min-height:0;
-  border-radius:24px;
-}
-/* area gambar = di bawah baris judul (tag + harga) */
-body .hero-chart .hero-chart-svg{
-  position:absolute;left:0;top:var(--hc-head);width:100%;height:calc(100% - var(--hc-head));
-}
-body .hero-chart:after{
-  content:"";position:absolute;left:0;right:0;top:var(--hc-head);height:1px;
-  background:var(--m-line);z-index:2;pointer-events:none;
-}
-/* baris judul: tag kiri, harga kanan (satu baris) */
-body .hero-chart .hero-chart-tag{
-  top:calc((var(--hc-head) - 30px) / 2);left:14px;font-size:12px;padding:6px 12px;
-}
-body .hero-chart .hero-chart-price{
-  top:0;right:14px;height:var(--hc-head);padding:0;margin:0;
-  flex-direction:row;align-items:center;gap:10px;background:none;border:0;box-shadow:none;
-}
-body .hero-chart .hero-chart-price:before{display:none}
-body .hero-chart .hcp-val{font-size:clamp(26px,7vw,32px);line-height:1}
-body .hero-chart .hcp-chg{
-  font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:999px;
-  background:rgba(var(--ink-rgb),.07);
-}
-body .hero-chart .hero-chart-range{bottom:9px;left:14px;font-size:12px;gap:12px}
-body .hero-chart .hct-dot{animation:hcDot 1.6s ease-out infinite}
-
-/* ---------- ANIMASI GRAFIK ---------- */
-@keyframes hcSlide{from{transform:translateX(var(--hc-dx,12px))}to{transform:translateX(0)}}
-@keyframes hcIntro{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes hcRing{0%{transform:scale(.55);opacity:.95}100%{transform:scale(2);opacity:0}}
-@keyframes hcDot{0%{box-shadow:0 0 0 0 rgba(var(--forest-rgb),.6)}100%{box-shadow:0 0 0 8px rgba(var(--forest-rgb),0)}}
-.hc-slide{animation:hcSlide .75s cubic-bezier(.22,1,.36,1) both}
-.hc-intro{animation:hcIntro .9s cubic-bezier(.22,1,.36,1) both}
-body .hero-live-ring{transform-origin:center;transform-box:fill-box;animation:hcRing .8s ease-out infinite}
-body .hero-chart-svg rect,body .hero-chart-svg line,body .hero-chart-svg polyline{transition:none}
-@media (prefers-reduced-motion:reduce){
-  .hc-slide,.hc-intro,body .hero-live-ring,body .hero-chart .hct-dot{animation:none}
-}
 
 /* ---------- KARTU SALDO: ringkas (HP & tablet kecil) ---------- */
 body .hero-grid.hero-grid{gap:10px}
@@ -557,17 +496,12 @@ body .hero-grid .saldo-strip .saldo-col.out .saldo-label:before{width:7px;height
 
 /* Tablet (641–899): tumpuk, grafik tetap lebar */
 @media (min-width:641px) and (max-width:899px){
-  body .hero-grid.hero-grid .hero-chart.hero-chart{height:clamp(360px,46svh,470px)}
-  body .hero-chart .hcp-val{font-size:32px}
 }
 
 /* ---------- PC / laptop (>= 900): saldo kecil di kiri, grafik besar di kanan ---------- */
 @media (min-width:900px){
   body .hero-grid.hero-grid.hero-grid.hero-grid{
     grid-template-columns:minmax(270px,27%) minmax(0,1fr);gap:16px;align-items:stretch;
-  }
-  body .hero-grid.hero-grid .hero-chart.hero-chart{
-    height:auto;min-height:clamp(380px,52vh,520px);border-radius:26px;
   }
   body .hero-grid.hero-grid .saldo-strip.saldo-strip{
     grid-template-columns:1fr;grid-template-rows:1.5fr 1fr 1fr;min-height:0;border-radius:26px;
@@ -582,20 +516,7 @@ body .hero-grid .saldo-strip .saldo-col.out .saldo-label:before{width:7px;height
   body .hero-grid .saldo-strip .saldo-col.out.out .saldo-fig.saldo-fig{font-size:clamp(19px,1.7vw,26px)}
   body .hero-grid .saldo-strip .saldo-col .saldo-label{font-size:12.5px}
 
-  body .hero-chart{--hc-head:66px}
-  body .hero-chart .hero-chart-tag{font-size:13px;padding:7px 14px;top:calc((var(--hc-head) - 34px) / 2);left:18px}
-  body .hero-chart .hero-chart-price{right:18px;gap:12px}
-  body .hero-chart .hero-chart-price:before{
-    display:block;content:"Harga terakhir";margin:0;font-size:12px;color:var(--ink-faint);font-weight:600}
-  body .hero-chart .hcp-val{font-size:clamp(30px,2.5vw,40px)}
-  body .hero-chart .hcp-chg{font-size:13.5px;padding:5px 11px}
-  body .hero-chart .hero-chart-range{left:18px;bottom:11px;font-size:12.5px;gap:14px}
 }
-@media (min-width:1600px){
-  body .hero-grid.hero-grid .hero-chart.hero-chart{min-height:clamp(440px,54vh,580px)}
-}
-
-
 /* =====================================================================
    v4 — HP & TABLET: kartu SALDO AKHIR / KAS MASUK / KAS KELUAR
    dipindah ke BAWAH grafik KAS-IDX.
@@ -651,10 +572,6 @@ body .saldo-strip{box-shadow:var(--m-shadow-card)}
 :root[data-theme=light] body .rank-row{background:#fff}
 :root[data-theme=light] body .rank-row.podium-1{
   background:linear-gradient(120deg,rgba(201,138,18,.16),#fff 70%)}
-:root[data-theme=light] body .hero-chart{
-  background:
-    repeating-linear-gradient(0deg,transparent 0 55px,rgba(60,20,30,.045) 55px 56px),
-    linear-gradient(180deg,#fff,#faf6f4)}
 
 /* ---------- 3. FOKUS KEYBOARD (aksesibilitas) ---------- */
 body a:focus-visible,body button:focus-visible,body input:focus-visible,
@@ -674,14 +591,12 @@ body .money-masked{letter-spacing:.06em;opacity:.9}
 :root[data-theme=light] body.money-revealed .money-toggle-btn:after{background-color:#c98a12}
 
 /* ---------- 6. TEKS KECIL: minimal 12,5px ---------- */
-body .rb-chip-label,body .hero-chart .hero-chart-range,
+body .rb-chip-label,
 body .rank-row .rank-pct,body .panel-head .hint,body .panel-head-hint{font-size:12.5px}
 body .saldo-col .saldo-label{font-size:13px}
 
 /* ---------- 7. KARTU SALDO + GRAFIK: tinggi wajar, isi seimbang ---------- */
 @media (min-width:900px){
-  /* vh di HP "situs desktop" sangat besar → batasi agar kartu tidak melar */
-  body .hero-grid.hero-grid .hero-chart.hero-chart{min-height:clamp(340px,44vh,460px)}
   body .hero-grid .saldo-strip.saldo-strip{grid-template-rows:1.35fr 1fr 1fr}
   body .hero-grid .saldo-strip .saldo-col.final.final{
     justify-content:flex-end;padding:22px 26px 20px;
@@ -697,10 +612,6 @@ body .saldo-col .saldo-label{font-size:13px}
   body .hero-grid .saldo-strip .saldo-col.out.out .saldo-fig.saldo-fig{
     font-size:clamp(20px,1.9vw,28px)}
 }
-@media (min-width:1600px){
-  body .hero-grid.hero-grid .hero-chart.hero-chart{min-height:clamp(420px,46vh,560px)}
-}
-
 /* ---------- 8. TABEL: kolom rapat, nominal sejajar, Keterangan fleksibel ---------- */
 body .amt-pill{min-width:112px;justify-content:center;text-align:center}
 @media (min-width:900px){
@@ -731,9 +642,167 @@ html[data-theme=light] #bootLoader .boot-drips{opacity:.35}
 
 /* ---------- 10. Kurangi gerakan: matikan juga animasi berulang ---------- */
 @media (prefers-reduced-motion:reduce){
-  body .hero-live-ring,body .hero-chart .hct-dot{animation:none}
+  body .hero-live-ring{animation:none}
 }
 
-/* label "Ilustrasi" pada grafik hiasan KAS-IDX */
-body .hero-chart .hct-note{margin-left:8px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;
-  letter-spacing:.02em;color:var(--ink-faint);border:1px solid var(--m-line)}
+/* =====================================================================
+   v5 — GRAFIK KAS-IDX PREMIUM (fintech 2026)  — HP, tablet, PC; terang & gelap
+   Blok ini menggantikan seluruh gaya grafik lama (v3). Hanya tampilan:
+   data, candle, interval harga & animasi geser tetap dari app.js.
+   Ringan untuk Windows 7 / Chrome 109: tanpa filter/blur/backdrop-filter,
+   tanpa animasi berulang selain cincin harga & titik live (transform/opacity).
+   Cabut: hapus blok ini (dan kembalikan app.js lama).
+   ===================================================================== */
+
+/* ---- token warna grafik: GELAP (default) ---- */
+:root,:root[data-theme=dark]{
+  --kx-bg1:#0f1a2e;--kx-bg2:#0a1220;--kx-glow:rgba(70,130,255,.16);
+  --kx-line-card:rgba(120,160,255,.16);
+  --kx-up:#2ee6a6;--kx-dn:#ff5a6e;
+  --kx-ma:#5ea2ff;--kx-ma-glow:rgba(94,162,255,.30);--kx-area-a:.30;
+  --kx-grid:rgba(150,180,255,.10);--kx-axis:#8fa3c4;--kx-last-op:.75;
+  --kx-ink:#eef3ff;--kx-sub:#8fa3c4;
+  --kx-chip:rgba(120,160,255,.08);--kx-chip-line:rgba(120,160,255,.18);
+  --kx-on-bg:#3b82f6;--kx-on-bg2:#2563eb;--kx-on-fg:#fff;
+  --kx-tag-fg:#04170f;--kx-tag-fg-dn:#fff;
+  --kx-shadow:0 1px 0 rgba(160,190,255,.06) inset,0 22px 40px -26px rgba(0,0,0,.95);
+}
+/* ---- TERANG ---- */
+:root[data-theme=light]{
+  --kx-bg1:#ffffff;--kx-bg2:#f3f7ff;--kx-glow:rgba(47,107,255,.07);
+  --kx-line-card:rgba(30,60,120,.12);
+  --kx-up:#0e9f6e;--kx-dn:#e0392f;
+  --kx-ma:#2f6bff;--kx-ma-glow:rgba(47,107,255,.14);--kx-area-a:.20;
+  --kx-grid:rgba(30,60,120,.09);--kx-axis:#5d6b86;--kx-last-op:.7;
+  --kx-ink:#14213d;--kx-sub:#5d6b86;
+  --kx-chip:rgba(30,60,120,.05);--kx-chip-line:rgba(30,60,120,.13);
+  --kx-on-bg:#2f6bff;--kx-on-bg2:#1f56e0;--kx-on-fg:#fff;
+  --kx-tag-fg:#fff;--kx-tag-fg-dn:#fff;
+  --kx-shadow:0 1px 2px rgba(20,40,90,.06),0 20px 36px -24px rgba(20,50,120,.34);
+}
+
+/* ---- kartu ---- */
+body .hero-grid.hero-grid .hero-chart.kx{
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  height:clamp(350px,52svh,450px);min-height:0;margin:0;padding:0;
+  border-radius:20px;border:1px solid var(--kx-line-card);
+  background:
+    radial-gradient(120% 70% at 85% -10%,var(--kx-glow),transparent 60%),
+    linear-gradient(180deg,var(--kx-bg1),var(--kx-bg2));
+  box-shadow:var(--kx-shadow);
+}
+body .hero-chart.kx:before{display:none}
+
+/* ---- baris judul ---- */
+.kx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px 4px;flex:0 0 auto}
+.kx-left{display:flex;align-items:center;gap:8px;min-width:0}
+.kx-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;
+  background:var(--kx-chip);border:1px solid var(--kx-chip-line);color:var(--kx-ink);
+  font-size:12.5px;letter-spacing:.02em;white-space:nowrap}
+.kx-pill b{font-weight:800}
+.kx-dot{width:8px;height:8px;border-radius:50%;background:var(--kx-up);flex:none;
+  box-shadow:0 0 0 3px rgba(46,230,166,.18)}
+:root[data-theme=light] .kx-dot{box-shadow:0 0 0 3px rgba(14,159,110,.16)}
+.kx-note{padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;
+  color:var(--kx-sub);border:1px solid var(--kx-chip-line);white-space:nowrap}
+.kx-price{display:flex;align-items:center;gap:10px;min-width:0}
+.kx-lbl{display:none;font-size:12.5px;font-weight:600;color:var(--kx-sub);white-space:nowrap}
+.kx-val{font-family:var(--font-display);font-weight:800;letter-spacing:-.03em;line-height:1;
+  font-size:clamp(25px,7vw,31px);color:var(--kx-up);font-variant-numeric:tabular-nums lining-nums}
+.kx-chg{font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;
+  color:var(--kx-up);background:rgba(46,230,166,.13)}
+:root[data-theme=light] .kx-chg{background:rgba(14,159,110,.11)}
+.hero-chart[data-dir=dn] .kx-val{color:var(--kx-dn)}
+.hero-chart[data-dir=dn] .kx-chg{color:var(--kx-dn);background:rgba(255,90,110,.13)}
+:root[data-theme=light] .hero-chart[data-dir=dn] .kx-chg{background:rgba(224,57,47,.10)}
+
+/* ---- area gambar ---- */
+.kx-plot{position:relative;flex:1 1 auto;min-height:0}
+.kx-svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:hidden}
+.kx-grid line{stroke:var(--kx-grid);stroke-width:1;stroke-dasharray:3 5}
+.kx-axis text{fill:var(--kx-axis);font-size:11px;font-weight:600;font-variant-numeric:tabular-nums lining-nums;
+  font-family:var(--font-body)}
+.kx-area{stroke:none}
+.kx-s1{stop-color:var(--kx-ma);stop-opacity:var(--kx-area-a)}
+.kx-s2{stop-color:var(--kx-ma);stop-opacity:0}
+.kx-glow{stroke:var(--kx-ma-glow);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.kx-ma{stroke:var(--kx-ma);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-chart.kx-clean .kx-area,.hero-chart.kx-clean .kx-glow,.hero-chart.kx-clean .kx-ma{display:none}
+.kx-w.u{stroke:var(--kx-up)}.kx-w.d{stroke:var(--kx-dn)}
+.kx-b.u{fill:var(--kx-up)}.kx-b.d{fill:var(--kx-dn)}
+.kx-last{stroke-width:1;stroke-dasharray:2 4;opacity:var(--kx-last-op)}
+.kx-last.u{stroke:var(--kx-up)}.kx-last.d{stroke:var(--kx-dn)}
+.kx-tag.u{fill:var(--kx-up)}.kx-tag.d{fill:var(--kx-dn)}
+.kx-tagt{font-size:11px;font-weight:800;fill:var(--kx-tag-fg);font-family:var(--font-body);
+  font-variant-numeric:tabular-nums lining-nums}
+.kx-live{fill:var(--kx-ma);stroke:var(--kx-bg1);stroke-width:1.5}
+.hero-live-ring{fill:none;stroke:var(--kx-ma);stroke-width:1.6}
+
+/* ---- baris bawah: H/L, rentang waktu, tombol garis ---- */
+.kx-foot{display:flex;align-items:center;gap:8px;padding:6px 12px 12px;flex:0 0 auto;
+  border-top:1px solid var(--kx-grid)}
+.kx-hl{display:flex;gap:10px;font-size:12px;font-weight:600;color:var(--kx-sub);white-space:nowrap}
+.kx-hl b{color:var(--kx-ink);font-weight:700}
+.kx-tfs{display:flex;gap:4px;margin-left:auto}
+.kx-tf{min-width:32px;height:30px;padding:0 8px;border-radius:9px;border:1px solid transparent;cursor:pointer;
+  background:transparent;color:var(--kx-sub);font:700 12px/1 var(--font-body);
+  transition:background-color .15s,color .15s,border-color .15s}
+.kx-tf:hover{background:var(--kx-chip);color:var(--kx-ink)}
+.kx-tf.on{background:var(--kx-on-bg);background:linear-gradient(180deg,var(--kx-on-bg),var(--kx-on-bg2));
+  color:var(--kx-on-fg);box-shadow:0 6px 14px -8px var(--kx-on-bg)}
+.kx-mode{width:32px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  border-radius:9px;border:1px solid var(--kx-chip-line);background:var(--kx-chip);color:var(--kx-sub);cursor:pointer;
+  transition:color .15s,border-color .15s}
+.kx-mode.on{color:var(--kx-ma);border-color:var(--kx-ma)}
+.kx-mode:hover{color:var(--kx-ink)}
+
+/* ---- animasi (transform/opacity saja) ---- */
+@keyframes hcSlide{from{transform:translateX(var(--hc-dx,12px))}to{transform:translateX(0)}}
+@keyframes hcIntro{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes hcRing{0%{transform:scale(.55);opacity:.95}100%{transform:scale(2.1);opacity:0}}
+.hc-slide{animation:hcSlide .75s cubic-bezier(.22,1,.36,1) both}
+.hc-intro{animation:hcIntro .9s cubic-bezier(.22,1,.36,1) both}
+.hero-live-ring{transform-origin:center;transform-box:fill-box;animation:hcRing .8s ease-out infinite}
+@media (prefers-reduced-motion:reduce){
+  .hc-slide,.hc-intro,.hero-live-ring{animation:none}
+  .kx-tf,.kx-mode{transition:none}
+}
+
+/* ---- HP kecil: ringkas, tetap terbaca ---- */
+@media (max-width:519px){
+  .kx-head{padding:11px 12px 2px}
+  .kx-pill{padding:5px 9px;font-size:12px}
+  .kx-note{display:none}
+  .kx-foot{padding:5px 10px 10px;gap:6px}
+  .kx-hl{gap:8px;font-size:11.5px}
+  .kx-tf{min-width:28px;padding:0 5px;height:30px;font-size:11.5px}
+  .kx-tfs{gap:2px}
+  .kx-tf[data-tf="6M"]{display:none}
+  .kx-axis text{font-size:10.5px}
+}
+@media (max-width:359px){.kx-mode{display:none}.kx-hl span:last-child{display:none}}
+
+/* ---- tablet & PC: kartu dominan ---- */
+@media (min-width:640px){
+  .kx-lbl{display:inline}
+  .kx-head{padding:16px 20px 6px}
+  .kx-foot{padding:8px 18px 16px;gap:12px}
+  .kx-val{font-size:clamp(30px,3.2vw,40px)}
+  .kx-chg{font-size:13.5px;padding:5px 11px}
+  .kx-pill{font-size:13.5px;padding:7px 14px}
+  .kx-hl{font-size:12.5px;gap:14px}
+  .kx-tf{min-width:38px;height:32px;font-size:12.5px}
+  .kx-mode{height:32px;width:36px}
+  .kx-axis text{font-size:11.5px}
+}
+@media (min-width:640px) and (max-width:899px){
+  body .hero-grid.hero-grid .hero-chart.kx{height:clamp(420px,50svh,520px)}
+}
+@media (min-width:900px){
+  body .hero-grid.hero-grid .hero-chart.kx{
+    height:auto;min-height:clamp(430px,58vh,640px);border-radius:26px}
+}
+@media (min-width:1600px){
+  body .hero-grid.hero-grid .hero-chart.kx{min-height:clamp(480px,60vh,680px)}
+}
