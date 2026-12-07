@@ -16,3 +16,12 @@
 Chrome 109 / Windows 7 sungguhan, login admin, dan Firebase asli (tidak ada akses). CSS/JS baru sengaja memakai fitur yang didukung Chrome 109 (tanpa backdrop-filter, blur, color-mix, :has baru).
 ## Kembali ke tampilan lama
 Hapus baris `<link ... premium-2026.css>` di index.html (dan kembalikan app.js lama).
+
+---
+# Tahap 2 (v2)
+- Tema terang: latar gading hangat, kartu putih berbayang dua lapis + garis emas tipis, kontras nominal lebih tinggi, grafik lebih tegas (grid, area, candle). Tema gelap: lapisan permukaan lebih terpisah.
+- Grafik: crosshair + tooltip OHLC saat hover/sentuh (ringan, requestAnimationFrame), ruang kosong bawah dirapatkan, candle lebih tebal.
+- Kartu Saldo/Masuk/Keluar: UKURAN & POSISI TIDAK BERUBAH (tetap sama lebar, urutan sama). Ditambah sparkline kecil dari transaksi asli, hanya tampil saat nominal dibuka dan lebar layar > 640px.
+- Peringkat: lencana JUARA 1, rincian 3 kolom rata, progress bar lebih tebal.
+- Header: tombol Pasang Aplikasi jadi sekunder; header mengecil saat scroll.
+- sw.js VERSION = p2026prem02.
