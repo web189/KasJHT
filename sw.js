@@ -8,12 +8,12 @@
    • Firebase / situs lain TIDAK disentuh (data tetap langsung ke server).
    ES5 — aman untuk Chrome 109 / Windows 7.
    ========================================================================== */
-var VERSION = "d2026pc07";
+var VERSION = "p2026prem01";
 var APP = "kasjht";
 var SHELL = APP + "-shell-" + VERSION;
 var MEDIA = APP + "-media-v1";
 var TIMEOUT = 3500;
-var CORE = ["./index.html","./app.css","./modern-2026.css","./app.js","./assets/fonts/bricolage-grotesque-latin-700-normal.woff2","./assets/fonts/bricolage-grotesque-latin-800-normal.woff2","./assets/fonts/figtree-latin-400-normal.woff2","./assets/fonts/figtree-latin-500-normal.woff2","./assets/fonts/figtree-latin-600-normal.woff2","./assets/fonts/figtree-latin-700-normal.woff2","./assets/icon-192.png","./assets/piggy-sm.webp","./assets/piggy.webp","./favicon.ico","./fb.js","./manifest.json"];          /* wajib ada, kalau gagal pembaruan dibatalkan (versi lama tetap utuh) */
+var CORE = ["./index.html","./app.css","./modern-2026.css","./premium-2026.css","./app.js","./assets/fonts/bricolage-grotesque-latin-700-normal.woff2","./assets/fonts/bricolage-grotesque-latin-800-normal.woff2","./assets/fonts/figtree-latin-400-normal.woff2","./assets/fonts/figtree-latin-500-normal.woff2","./assets/fonts/figtree-latin-600-normal.woff2","./assets/fonts/figtree-latin-700-normal.woff2","./assets/icon-192.png","./assets/piggy-sm.webp","./assets/piggy.webp","./favicon.ico","./fb.js","./manifest.json"];          /* wajib ada, kalau gagal pembaruan dibatalkan (versi lama tetap utuh) */
 var OPTIONAL = ["./assets/favicon-32.png","./assets/icon-180.png"];  /* dicoba, boleh gagal */
 var LATER = [];        /* diunduh pelan-pelan setelah halaman jalan */
 var BYPASS = ["/arisan-tanteh-susi/"];      /* bagian situs lain di bawah folder yang sama */

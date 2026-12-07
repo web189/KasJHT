@@ -1,0 +1,406 @@
+/* =====================================================================
+   KAS JHT — PREMIUM FINANCIAL DASHBOARD 2026
+   Dimuat PALING AKHIR (setelah app.css & modern-2026.css).
+   - Hanya tampilan. Data, Firebase, perhitungan & fungsi tidak disentuh.
+   - Aman Chrome 109 / Windows 7: tanpa backdrop-filter, tanpa blur,
+     tanpa :has baru, tanpa color-mix. Animasi hanya transform/opacity.
+   - Cabut seluruh redesign: hapus <link> premium-2026.css di index.html.
+   ===================================================================== */
+
+/* ---------- 1. TOKEN WARNA ---------- */
+:root{
+  --p-gold:#e6bf6a;--p-gold-hi:#f7dea0;--p-gold-lo:#b98a2e;--p-gold-rgb:230,191,106;
+  --p-up:#2fd29a;--p-up-rgb:47,210,154;
+  --p-dn:#ff6f61;--p-dn-rgb:255,111,97;
+  --p-blue:#5b9bff;
+  --p-radius:16px;
+}
+:root[data-theme=dark]{
+  --bg:#0b0f17;--bg-r:11;--bg-g:15;--bg-b:23;                     /* 1. latar utama */
+  --bg-elev:#121926;--bg-elev-r:18;--bg-elev-g:25;--bg-elev-b:38;   /* 2. panel */
+  --bg-elev-2:#1a2332;--bg-elev-2-r:26;--bg-elev-2-g:35;--bg-elev-2-b:50; /* 3. kartu / thead */
+  --p-pop:#202b3d;                                                 /* 4. dropdown & popup */
+  --p-field:#0e1420;                                               /* 5. input & tombol */
+  --ink:#eef1f6;--ink-r:238;--ink-g:241;--ink-b:246;
+  --ink-soft:#b0bacb;--ink-faint:#8896ab;
+  --border:#263146;--border-soft:#1c2535;
+  --m-line:rgba(160,185,230,.12);
+  --forest:#2fd29a;--forest-r:47;--forest-g:210;--forest-b:154;
+  --rust:#ff6f61;--rust-r:255;--rust-g:111;--rust-b:97;
+  --m-gold:#e6bf6a;--m-gold-hi:#f7dea0;--m-gold-rgb:230,191,106;
+  --m-focus:#f0cd82;
+  --p-card-shadow:0 1px 0 rgba(190,210,255,.04) inset,0 16px 32px -24px rgba(0,0,0,.9);
+  --p-tint-in:rgba(47,210,154,.13);--p-tint-out:rgba(255,111,97,.13);--p-tint-gold:rgba(230,191,106,.14);
+  --p-silver:#c3ccd9;--p-silver-rgb:195,204,217;--p-bronze:#d49a6a;--p-bronze-rgb:212,154,106;
+  --p-on-gold:#2a1c04;
+}
+:root[data-theme=light]{
+  --bg:#f3f4f7;--bg-r:243;--bg-g:244;--bg-b:247;
+  --bg-elev:#ffffff;--bg-elev-r:255;--bg-elev-g:255;--bg-elev-b:255;
+  --bg-elev-2:#f6f7fa;--bg-elev-2-r:246;--bg-elev-2-g:247;--bg-elev-2-b:250;
+  --p-pop:#ffffff;--p-field:#ffffff;
+  --ink:#141a24;--ink-r:20;--ink-g:26;--ink-b:36;
+  --ink-soft:#434e60;--ink-faint:#64708a;
+  --border:#dde2ea;--border-soft:#e8ebf1;
+  --m-line:rgba(25,40,70,.11);
+  --forest:#0b8a5e;--forest-r:11;--forest-g:138;--forest-b:94;
+  --rust:#cf3e37;--rust-r:207;--rust-g:62;--rust-b:55;
+  --m-gold:#9a6a12;--m-gold-hi:#7a5208;--m-gold-rgb:176,126,34;
+  --p-gold:#d4a13c;--p-gold-hi:#f3d68f;--p-gold-rgb:185,137,43;
+  --m-focus:#8a5a06;
+  --p-card-shadow:0 1px 2px rgba(20,35,70,.05),0 12px 28px -22px rgba(20,35,70,.28);
+  --p-tint-in:rgba(11,138,94,.09);--p-tint-out:rgba(207,62,55,.08);--p-tint-gold:rgba(185,137,43,.12);
+  --p-silver:#6b7686;--p-silver-rgb:107,118,134;--p-bronze:#a2602a;--p-bronze-rgb:162,96,42;
+  --p-on-gold:#2a1c04;
+}
+
+/* ---------- 2. LATAR ---------- */
+html body{
+  background:
+    radial-gradient(1000px 420px at 12% -8%,rgba(var(--p-gold-rgb),.07),transparent 70%),
+    var(--bg);
+  background-attachment:fixed;
+}
+:root[data-theme=light] html body,html[data-theme=light] body{
+  background:
+    radial-gradient(1000px 420px at 12% -8%,rgba(var(--p-gold-rgb),.10),transparent 70%),
+    var(--bg);
+}
+/* transisi tema halus: hanya warna, tanpa menyentuh layout */
+html.theme-anim body,html.theme-anim .panel,html.theme-anim .hero-chart,html.theme-anim .saldo-col,
+html.theme-anim .topbar{transition:background-color .25s,border-color .25s,color .25s}
+
+/* ---------- 3. HEADER & NAVIGASI ---------- */
+html body .topbar{background:var(--bg);border-bottom:1px solid var(--m-line);
+  box-shadow:0 10px 24px -22px rgba(0,0,0,.6)}
+html body .brand-mark{border-radius:14px;box-shadow:0 0 0 1.5px rgba(var(--p-gold-rgb),.65),0 8px 18px -10px rgba(0,0,0,.6)}
+html body .brand-text b{letter-spacing:-.02em}
+html body .brand-text span{color:var(--ink-faint)}
+html body .icon-btn{background:var(--p-field);border:1px solid var(--m-line);border-radius:12px;color:var(--ink-soft)}
+html body .icon-btn:hover{border-color:rgba(var(--p-gold-rgb),.7);color:var(--ink);background:var(--bg-elev-2)}
+html body .btn-primary{border-radius:12px;color:var(--p-on-gold);font-weight:800;
+  background:linear-gradient(180deg,var(--p-gold-hi),var(--p-gold));
+  box-shadow:0 8px 18px -12px rgba(var(--p-gold-rgb),.9),inset 0 1px 0 rgba(255,255,255,.45)}
+html body .pwa-dl{border-radius:12px}
+@media (min-width:761px){
+  html body .dnav-link,html body .dnav-trigger{border-radius:10px;color:var(--ink-soft);font-weight:600;position:relative}
+  html body .dnav-link:not(.active):hover,html body .dnav-trigger:hover{background:rgba(var(--ink-rgb),.06);color:var(--ink)}
+  html body .dnav-link.active,html body .dnav-link[aria-current=page]{
+    color:var(--p-on-gold);font-weight:800;
+    background:linear-gradient(180deg,var(--p-gold-hi),var(--p-gold));
+    box-shadow:0 8px 16px -12px rgba(var(--p-gold-rgb),.95),inset 0 1px 0 rgba(255,255,255,.4)}
+  html body .dnav-link.active svg{opacity:1}
+  html body .dnav-menu{
+    background:var(--p-pop);border:1px solid var(--m-line);border-radius:14px;padding:6px;
+    box-shadow:0 22px 40px -18px rgba(0,0,0,.55),0 0 0 1px rgba(var(--ink-rgb),.03);
+    z-index:60;animation:pDrop .16s cubic-bezier(.22,1,.36,1)}
+  html body .dnav-menu-item{color:var(--ink);border-radius:9px}
+  html body .dnav-menu-item:hover{background:rgba(var(--p-gold-rgb),.14)}
+  html body .dnav-menu-item svg{color:var(--p-gold)}
+}
+@keyframes pDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* panel menu HP / modal / popup mengikuti tema */
+html body .modal,html body .mobile-menu,html body .menu-panel{background:var(--p-pop);color:var(--ink)}
+html body select,html body input[type=text],html body input[type=search],html body input[type=number],
+html body input[type=date],html body input[type=password],html body input[type=email],html body textarea{
+  background:var(--p-field);color:var(--ink);border-color:var(--m-line)}
+html body select option{background:var(--p-pop);color:var(--ink)}
+
+/* ---------- 4. JUDUL ---------- */
+html body .hero{padding-top:30px}
+html body .hero h1{font-weight:800;letter-spacing:-.045em;color:var(--ink)}
+html body .hero-eyebrow{color:var(--ink-soft)}
+html body .hero-stamp{background:rgba(var(--forest-rgb),.1);border:1px solid rgba(var(--forest-rgb),.35);color:var(--forest)}
+
+/* ---------- 5. SUSUNAN HOME: grafik, lalu 3 kartu ringkas ---------- */
+html body .hero .hero-grid.hero-grid.hero-grid{
+  display:flex;flex-direction:column;gap:14px;grid-template-columns:none;grid-template-rows:none;align-items:stretch}
+html body .hero .hero-grid.hero-grid>.hero-chart{order:1}
+html body .hero .hero-grid.hero-grid>.saldo-strip{order:2;margin-top:0}
+
+/* ---------- 6. TOKEN GRAFIK ---------- */
+:root,:root[data-theme=dark]{
+  --kx-bg1:#0f1624;--kx-bg2:#0b111c;--kx-glow:rgba(91,155,255,.10);
+  --kx-line-card:rgba(160,185,230,.14);
+  --kx-up:#2fd29a;--kx-dn:#ff6f61;
+  --kx-ma:#5b9bff;--kx-ma-glow:rgba(91,155,255,.16);--kx-area-a:.26;
+  --kx-grid:rgba(160,185,230,.09);--kx-axis:#93a2bb;--kx-last-op:.8;
+  --kx-ink:#eef1f6;--kx-sub:#93a2bb;
+  --kx-chip:rgba(160,185,230,.07);--kx-chip-line:rgba(160,185,230,.16);
+  --kx-on-bg:#e6bf6a;--kx-on-bg2:#c9a24a;--kx-on-fg:#2a1c04;
+  --kx-tag-fg:#04170f;--kx-tag-fg-dn:#fff;
+  --kx-shadow:0 1px 0 rgba(190,210,255,.05) inset,0 18px 36px -26px rgba(0,0,0,.95);
+}
+:root[data-theme=light]{
+  --kx-bg1:#ffffff;--kx-bg2:#f8f9fc;--kx-glow:rgba(47,107,255,.04);
+  --kx-line-card:rgba(25,40,70,.11);
+  --kx-up:#0b9a68;--kx-dn:#d9453b;
+  --kx-ma:#2a62f0;--kx-ma-glow:rgba(42,98,240,.10);--kx-area-a:.17;
+  --kx-grid:rgba(25,40,70,.08);--kx-axis:#566178;--kx-last-op:.75;
+  --kx-ink:#141a24;--kx-sub:#566178;
+  --kx-chip:rgba(25,40,70,.045);--kx-chip-line:rgba(25,40,70,.13);
+  --kx-on-bg:#1c2433;--kx-on-bg2:#10151f;--kx-on-fg:#fff;
+  --kx-tag-fg:#fff;--kx-tag-fg-dn:#fff;
+  --kx-shadow:0 1px 2px rgba(20,35,70,.05),0 14px 30px -24px rgba(20,35,70,.30);
+}
+
+/* ---------- 7. KARTU GRAFIK ---------- */
+html body .hero-grid.hero-grid.hero-grid .hero-chart.kx{
+  border-radius:var(--p-radius);min-height:0;
+  height:clamp(330px,46vh,400px);
+  background:
+    radial-gradient(110% 60% at 90% -10%,var(--kx-glow),transparent 60%),
+    linear-gradient(180deg,var(--kx-bg1),var(--kx-bg2));
+  border:1px solid var(--kx-line-card);box-shadow:var(--kx-shadow);
+}
+@media (min-width:900px){
+  html body .hero-grid.hero-grid.hero-grid .hero-chart.kx{height:clamp(390px,54vh,480px);border-radius:20px}
+}
+@media (min-width:1500px){
+  html body .hero-grid.hero-grid.hero-grid .hero-chart.kx{height:clamp(420px,56vh,480px)}
+}
+@media (max-height:700px) and (min-width:900px){
+  html body .hero-grid.hero-grid.hero-grid .hero-chart.kx{height:380px}
+}
+
+/* header grafik */
+.kx-head{padding:14px 16px 6px;gap:12px;align-items:flex-start}
+.kx-left{gap:10px;align-items:center}
+.kx-logo{width:34px;height:34px;border-radius:10px;flex:none;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--p-gold);background:linear-gradient(180deg,rgba(var(--p-gold-rgb),.20),rgba(var(--p-gold-rgb),.06));
+  border:1px solid rgba(var(--p-gold-rgb),.38)}
+:root[data-theme=light] .kx-logo{color:#8a5f0c}
+.kx-id{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kx-pill{padding:0;background:none;border:0;gap:8px;font-size:15px;letter-spacing:.04em;color:var(--kx-ink)}
+.kx-pill b{font-weight:800;font-family:var(--font-display)}
+.kx-pill .kx-dot{order:2}
+.kx-sub{font-size:11.5px;font-weight:600;color:var(--kx-sub);white-space:nowrap;line-height:1}
+.kx-dot{position:relative;width:8px;height:8px;background:var(--kx-up);box-shadow:none}
+.kx-dot:after{content:"";position:absolute;left:0;top:0;width:8px;height:8px;border-radius:50%;
+  background:var(--kx-up);animation:pDot 1.8s ease-out infinite}
+@keyframes pDot{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.8);opacity:0}}
+.kx-note{padding:4px 9px;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--p-gold);background:rgba(var(--p-gold-rgb),.10);border:1px solid rgba(var(--p-gold-rgb),.35)}
+:root[data-theme=light] .kx-note{color:#7a5208}
+.kx-price{flex-direction:column;align-items:flex-end;gap:5px}
+.kx-lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--kx-sub)}
+.kx-val{font-size:clamp(30px,8vw,36px);line-height:1;font-weight:800;letter-spacing:-.035em}
+.kx-chg{font-size:12.5px;font-weight:800;padding:4px 10px}
+@media (min-width:640px){
+  .kx-head{padding:18px 22px 6px}
+  .kx-price{flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+  .kx-lbl{font-size:11.5px}
+  .kx-val{font-size:clamp(38px,3.6vw,52px)}
+  .kx-chg{font-size:14px;padding:6px 12px}
+  .kx-pill{font-size:16px}
+}
+
+/* candle, kurva, grid */
+.kx-w{shape-rendering:crispEdges}
+.kx-w.u{stroke:var(--kx-up)}.kx-w.d{stroke:var(--kx-dn)}
+.kx-b.u{fill:var(--kx-up)}.kx-b.d{fill:var(--kx-dn)}
+.kx-grid line{stroke:var(--kx-grid);stroke-dasharray:2 6}
+.kx-axis text{fill:var(--kx-axis);font-weight:600}
+.kx-glow{stroke:var(--kx-ma-glow);stroke-width:5}
+.kx-ma{stroke:var(--kx-ma);stroke-width:2.2}
+.kx-ma-hi{fill:none;stroke:rgba(255,255,255,.55);stroke-width:.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+:root[data-theme=light] .kx-ma-hi{stroke:rgba(255,255,255,.8)}
+.hero-chart.kx-clean .kx-ma-hi{display:none}
+.kx-last{stroke-width:1;stroke-dasharray:3 4}
+.kx-tagt{font-weight:800}
+.kx-tag.d+.kx-tagt{fill:#fff}
+.kx-live{fill:#fff;stroke:var(--kx-ma);stroke-width:2}
+.hero-hl{display:none}
+@keyframes hcIntro{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.hc-intro{animation:hcIntro .5s cubic-bezier(.22,1,.36,1) both}
+.hero-live-ring{animation-duration:1.6s;animation-timing-function:ease-out}
+
+/* baris bawah: H/L + segmented control */
+.kx-foot{padding:8px 14px 12px;gap:10px;border-top:1px solid var(--kx-grid)}
+.kx-hl b{color:var(--kx-ink)}
+.kx-hl span:first-child b{color:var(--kx-up)}
+.kx-hl span:last-child b{color:var(--kx-dn)}
+.kx-tfs{gap:2px;padding:3px;border-radius:12px;background:var(--kx-chip);border:1px solid var(--kx-chip-line)}
+.kx-tf{border-radius:9px;min-width:34px;height:30px;color:var(--kx-sub);
+  transition:background-color .2s,color .2s,box-shadow .2s}
+.kx-tf:hover{background:rgba(var(--ink-rgb),.06);color:var(--kx-ink)}
+.kx-tf.on{background:var(--kx-on-bg);background:linear-gradient(180deg,var(--kx-on-bg),var(--kx-on-bg2));
+  color:var(--kx-on-fg);box-shadow:0 4px 10px -5px rgba(0,0,0,.5)}
+.kx-mode{border-radius:10px;height:36px;width:38px}
+.kx-mode.on{color:var(--kx-ma);border-color:var(--kx-ma);background:rgba(91,155,255,.10)}
+@media (max-width:519px){
+  .kx-head{padding:12px 12px 4px}
+  .kx-note{display:none}
+  .kx-sub{display:none}
+  .kx-logo{width:30px;height:30px}
+  .kx-tf{min-width:0;padding:0 7px;height:28px}
+  .kx-mode{height:34px;width:34px}
+  .kx-foot{padding:6px 10px 10px;gap:6px}
+}
+@media (max-width:359px){.kx-tf[data-tf="1D"]{display:none}}
+
+/* ---------- 8. TIGA KARTU RINGKAS DI BAWAH GRAFIK ---------- */
+html body .hero .hero-grid .saldo-strip.kx-sum{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;gap:12px;
+  min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+html body .hero .hero-grid .saldo-strip.kx-sum .saldo-col{
+  grid-column:auto;order:0;position:relative;overflow:hidden;
+  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;
+  min-width:0;min-height:0;padding:12px 16px 12px 18px;
+  background:var(--bg-elev);background-image:none;
+  border:1px solid var(--m-line);border-radius:var(--p-radius);
+  box-shadow:var(--p-card-shadow);transition:border-color .2s,transform .2s}
+html body .hero .hero-grid .saldo-strip.kx-sum .saldo-col:hover{transform:translateY(-1px)}
+html body .hero .hero-grid .saldo-strip.kx-sum .saldo-col:before{
+  content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;
+  inset:auto;z-index:auto;opacity:1;background-image:none;background-color:var(--c);
+  top:10px;bottom:10px;left:0;right:auto;height:auto}
+html body .hero .hero-grid .saldo-strip.kx-sum .saldo-col.final{--c:var(--p-gold);--c-rgb:var(--p-gold-rgb);
+  background-image:linear-gradient(135deg,var(--p-tint-gold),transparent 70%);border-color:rgba(var(--p-gold-rgb),.38)}
+html body .hero .hero-grid .saldo-strip.kx-sum .saldo-col.in{--c:var(--forest);--c-rgb:var(--forest-rgb);
+  background-image:linear-gradient(135deg,var(--p-tint-in),transparent 70%)}
+html body .hero .hero-grid .saldo-strip.kx-sum .saldo-col.out{--c:var(--rust);--c-rgb:var(--rust-rgb);
+  background-image:linear-gradient(135deg,var(--p-tint-out),transparent 70%)}
+html body .hero .hero-grid .saldo-strip.kx-sum .saldo-col.in:hover{border-color:rgba(var(--forest-rgb),.45)}
+html body .hero .hero-grid .saldo-strip.kx-sum .saldo-col.out:hover{border-color:rgba(var(--rust-rgb),.45)}
+.kx-sum .saldo-ic{flex:none;width:36px;height:36px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--c);background:rgba(var(--c-rgb),.14);border:1px solid rgba(var(--c-rgb),.28)}
+:root[data-theme=light] .kx-sum .final .saldo-ic{color:#8a5a06}
+.kx-sum .saldo-ic svg{width:18px;height:18px}
+.kx-sum .saldo-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+html body .kx-sum .saldo-label{font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--ink-soft);
+  text-transform:none;margin:0;padding:0;line-height:1.1}
+html body .kx-sum .saldo-label:before{display:none}
+html body .kx-sum .saldo-col.final .saldo-label{color:var(--p-gold)}
+:root[data-theme=light] html body .kx-sum .saldo-col.final .saldo-label,
+html[data-theme=light] body .kx-sum .saldo-col.final .saldo-label{color:#7a5208}
+html body .hero .hero-grid .kx-sum .saldo-fig.saldo-fig{
+  font-family:var(--font-display);font-weight:800;letter-spacing:-.03em;line-height:1.05;
+  font-size:clamp(16px,1.9vw,26px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  -webkit-text-fill-color:currentColor;color:var(--ink)}
+html body .hero .hero-grid .kx-sum .saldo-col.final .saldo-fig.saldo-fig{color:var(--p-gold);font-size:clamp(17px,2.1vw,30px)}
+html[data-theme=light] body .hero .hero-grid .kx-sum .saldo-col.final .saldo-fig.saldo-fig{color:#7a5208}
+html body .hero .hero-grid .kx-sum .saldo-col.in .saldo-fig.saldo-fig{color:var(--forest)}
+html body .hero .hero-grid .kx-sum .saldo-col.out .saldo-fig.saldo-fig{color:var(--rust)}
+
+/* HP: tiga kolom tetap; kalau sempit, ikon disembunyikan & nominal ditumpuk di bawah label */
+@media (max-width:640px){
+  html body .hero .hero-grid .saldo-strip.kx-sum{gap:8px}
+  html body .hero .hero-grid .saldo-strip.kx-sum .saldo-col{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 10px 10px 13px;border-radius:14px}
+  .kx-sum .saldo-ic{width:26px;height:26px;border-radius:8px}
+  .kx-sum .saldo-ic svg{width:14px;height:14px}
+  html body .kx-sum .saldo-label{font-size:11px}
+  html body .hero .hero-grid .kx-sum .saldo-fig.saldo-fig,
+  html body .hero .hero-grid .kx-sum .saldo-col.final .saldo-fig.saldo-fig{font-size:clamp(12px,3.7vw,15.5px);letter-spacing:-.04em}
+}
+@media (max-width:359px){
+  html body .hero .hero-grid .saldo-strip.kx-sum{grid-template-columns:1fr}
+  html body .hero .hero-grid .saldo-strip.kx-sum .saldo-col{flex-direction:row;align-items:center}
+}
+
+/* ---------- 9. TOMBOL NOMINAL ---------- */
+html body .money-toggle-btn{background:var(--bg-elev);border:1px solid var(--m-line);box-shadow:var(--p-card-shadow);color:var(--ink)}
+html body .money-toggle-btn svg{color:var(--p-gold);background:rgba(var(--p-gold-rgb),.14)}
+:root[data-theme=light] html body .money-toggle-btn svg,html[data-theme=light] body .money-toggle-btn svg{color:#8a5a06}
+
+/* ---------- 10. PANEL ---------- */
+html body .panel{background:var(--bg-elev);border:1px solid var(--m-line);border-radius:var(--p-radius);box-shadow:var(--p-card-shadow)}
+html body .panel-head h3{letter-spacing:-.02em;color:var(--ink)}
+html body .panel-head h3 svg{background:rgba(var(--p-gold-rgb),.14);color:var(--p-gold);border:1px solid rgba(var(--p-gold-rgb),.28)}
+html[data-theme=light] body .panel-head h3 svg{color:#8a5a06}
+html body .panel-head .hint,html body .panel-head-hint{color:var(--ink-faint)}
+html body .sheet-tabs{background:var(--bg-elev-2);border:1px solid var(--m-line);border-radius:12px}
+html body .sheet-tab{color:var(--ink-soft)}
+html body .sheet-tab.active{background:linear-gradient(180deg,var(--p-gold-hi),var(--p-gold));color:var(--p-on-gold);font-weight:800}
+
+/* tombol Excel / PDF */
+html body .export-row{gap:8px}
+html body .export-btn,html body .export-row .btn{
+  display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:10px;
+  background:var(--p-field);border:1px solid var(--m-line);color:var(--ink);font-weight:700;font-size:13px;
+  box-shadow:0 1px 0 rgba(255,255,255,.03) inset;transition:border-color .15s,background-color .15s,transform .15s}
+html body .export-row>*:first-child svg{color:var(--forest)}
+html body .export-row>*:nth-child(2) svg{color:var(--rust)}
+html body .export-btn:hover,html body .export-row .btn:hover{border-color:rgba(var(--p-gold-rgb),.6);background:var(--bg-elev-2);transform:translateY(-1px)}
+
+/* ---------- 11. TABEL ---------- */
+html body .excel-wrap{border:1px solid var(--m-line);border-radius:14px;background:var(--bg-elev)}
+html body table.excel thead th{
+  background:var(--bg-elev-2);height:42px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--ink-faint);border-bottom:1px solid var(--m-line)}
+html body table.excel tbody td{height:48px;padding-top:6px;padding-bottom:6px;border-bottom:1px solid var(--border-soft);color:var(--ink)}
+html body table.excel tbody tr{transition:background-color .15s}
+html body table.excel tbody tr:hover{background:rgba(var(--p-gold-rgb),.07)}
+html body table.excel tbody tr:hover td.col-no{background:transparent}
+html body table.excel td.col-no{background:transparent;font-size:12.5px;color:var(--ink-faint);font-weight:600;letter-spacing:.02em}
+html body table.excel tbody tr:nth-child(2n) td.col-no{background:transparent}
+html body table.excel td.col-date,html body table.excel td:nth-child(2){color:var(--ink-soft);font-variant-numeric:tabular-nums}
+html body table.excel td.col-ket{color:var(--ink-soft)}
+html body .tx-shift-chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;
+  background:var(--bg-elev-2);border:1px solid var(--m-line);color:var(--ink-soft)}
+html body .amt-pill{border-radius:9px;padding:5px 11px;font-size:13px;font-weight:800;border:1px solid transparent}
+html body .amt-pill.in{background:var(--p-tint-in);color:var(--forest);border-color:rgba(var(--forest-rgb),.25)}
+html body .amt-pill.out{background:var(--p-tint-out);color:var(--rust);border-color:rgba(var(--rust-rgb),.25)}
+html body .avatar{border-radius:9px;box-shadow:0 0 0 2px var(--bg-elev)}
+
+/* ---------- 12. LEADERBOARD ---------- */
+html body .rank-list{gap:10px}
+html body .rank-row{
+  background:var(--bg-elev-2);border:1px solid var(--m-line);border-radius:14px;box-shadow:none;
+  transition:border-color .2s,transform .2s}
+html[data-theme=light] body .rank-row{background:#fff}
+html body .rank-row:hover{transform:translateY(-1px);border-color:rgba(var(--ink-rgb),.25)}
+html body .rank-no{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;
+  background:rgba(var(--ink-rgb),.06);color:var(--ink-soft);font-weight:800}
+html body .rank-amt{color:var(--ink);font-weight:800}
+html body .rank-pct{color:var(--ink-faint)}
+html body .rank-bar-track{height:4px;border-radius:4px;background:rgba(var(--ink-rgb),.08);overflow:hidden}
+html body .rank-bar-fill{border-radius:4px}
+html body .rb-chip-label{color:var(--ink-faint)}
+html body .rb-chip.rb-in .rb-chip-val{color:var(--forest)}
+html body .rb-chip.rb-out .rb-chip-val{color:var(--rust)}
+html body .rb-chip.rb-saldo .rb-chip-val{color:var(--ink)}
+html body .rb-chip.rb-saldo.is-neg .rb-chip-val{color:var(--rust)}
+/* juara: emas (istimewa), perak, perunggu */
+html body .rank-row.podium-1{
+  background:linear-gradient(120deg,rgba(var(--p-gold-rgb),.20),rgba(var(--p-gold-rgb),.04) 60%),var(--bg-elev-2);
+  border-color:rgba(var(--p-gold-rgb),.55);
+  box-shadow:0 14px 26px -22px rgba(var(--p-gold-rgb),.8)}
+html[data-theme=light] body .rank-row.podium-1{background:linear-gradient(120deg,rgba(var(--p-gold-rgb),.20),#fff 70%)}
+html body .rank-row.podium-1 .rank-amt{font-size:24px;color:var(--p-gold)}
+html[data-theme=light] body .rank-row.podium-1 .rank-amt{color:#7a5208}
+html body .rank-no.top1{background:linear-gradient(180deg,var(--p-gold-hi),var(--p-gold));color:var(--p-on-gold)}
+html body .rank-row.podium-2{border-color:rgba(var(--p-silver-rgb),.55)}
+html body .rank-no.top2{background:rgba(var(--p-silver-rgb),.22);color:var(--p-silver);box-shadow:inset 0 0 0 1px rgba(var(--p-silver-rgb),.55)}
+html body .rank-row.podium-3{border-color:rgba(var(--p-bronze-rgb),.55)}
+html body .rank-no.top3{background:rgba(var(--p-bronze-rgb),.20);color:var(--p-bronze);box-shadow:inset 0 0 0 1px rgba(var(--p-bronze-rgb),.55)}
+html body .rank-row.off-member{opacity:.7}
+
+/* ---------- 13. LAIN-LAIN ---------- */
+html body .site-footer,html body footer.site-footer{border-top:1px solid var(--m-line);color:var(--ink-faint)}
+@media (max-width:760px){
+  html body .tp-dock{background:var(--p-pop);border:1px solid var(--m-line)}
+  html body .tp-dock .on{background:linear-gradient(180deg,var(--p-gold-hi),var(--p-gold));color:var(--p-on-gold)}
+}
+
+/* ---------- 14. KURANGI GERAKAN ---------- */
+@media (prefers-reduced-motion:reduce){
+  .kx-dot:after,.hero-live-ring,.hc-intro,.hc-slide,.dnav-menu{animation:none!important}
+  .kx-tf,.kx-sum .saldo-col,.rank-row,html body table.excel tbody tr{transition:none}
+}
+
+/* ---------- 15. PENYEMPURNAAN ---------- */
+html body .hero .hero-grid .kx-sum .saldo-col .saldo-label:before{display:none!important;content:none}
+@media (max-width:639px){
+  .kx-price{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .kx-lbl{display:none}
+  .kx-val{font-size:clamp(26px,8vw,32px)}
+  .kx-chg{font-size:12px;padding:3px 8px}
+  html body .hero-grid.hero-grid.hero-grid .hero-chart.kx{height:clamp(320px,50vh,400px)}
+}
+/* tablet 761–1023px: menu turun baris, tidak melebarkan halaman */
+@media (min-width:761px) and (max-width:1023px){
+  html body .desktop-nav-inner{flex-wrap:wrap;row-gap:4px}
+  html body .dnav-link,html body .dnav-trigger{padding:8px 11px;font-size:12.5px}
+}
