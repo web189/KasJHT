@@ -25,3 +25,8 @@ Hapus baris `<link ... premium-2026.css>` di index.html (dan kembalikan app.js l
 - Peringkat: lencana JUARA 1, rincian 3 kolom rata, progress bar lebih tebal.
 - Header: tombol Pasang Aplikasi jadi sekunder; header mengecil saat scroll.
 - sw.js VERSION = p2026prem02.
+
+# Tahap 3 (v3) — perbaikan bug Peringkat Setoran Anggota
+- Lencana "JUARA 1" sebelumnya terpotong di tepi atas kartu dan menimpa nominal. Kini ikut baris nama; disembunyikan di kolom samping PC dan di HP agar nama tidak terpotong.
+- Rincian Setor/Keluar/Sisa kartu juara 1 tidak lagi merenggang selebar kartu.
+- sw.js VERSION = p2026prem03.

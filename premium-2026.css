@@ -517,3 +517,26 @@ html[data-theme=light] .kx-ma-hi{stroke:rgba(255,255,255,.35);stroke-width:.5}
   .kx-tf{padding:0 6px;min-width:0}
   .kx-foot{gap:5px}
 }
+
+/* ---- koreksi leaderboard: lencana JUARA 1 terpotong (overflow kartu) ---- */
+html body .rank-row.podium-1:after{top:10px;right:auto;left:auto;position:absolute;
+  /* pindah ke dalam kartu, sebelah nama — tidak lagi menimpa nominal & tidak terpotong */
+  right:150px;top:12px;font-size:9.5px;padding:2px 8px}
+html body .rank-row.podium-1 .rank-breakdown{grid-template-columns:repeat(3,max-content);gap:4px 36px}
+@media (max-width:640px){
+  html body .rank-row.podium-1:after{right:auto;left:auto;display:none}
+  html body .rank-row.podium-1 .rank-breakdown{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px}
+}
+
+/* ---- koreksi final leaderboard: lencana ikut baris nama (tidak menimpa apa pun) ---- */
+html body .rank-row.podium-1:after{content:none;display:none}
+html body .rank-row.podium-1 .rank-name:after{content:"JUARA 1";flex:none;margin-left:8px;padding:2px 8px;border-radius:999px;
+  font-size:9.5px;font-weight:800;letter-spacing:.1em;line-height:1.5;white-space:nowrap;color:var(--p-on-gold);
+  background:linear-gradient(180deg,var(--p-gold-hi),var(--p-gold));align-self:center}
+/* panel peringkat sempit (kolom samping di PC): lencana disembunyikan agar nama tidak terpotong */
+@media (min-width:1024px){
+  html body .panel-ledger~.panel .rank-row.podium-1 .rank-name:after{display:none}
+}
+@media (max-width:640px){
+  html body .rank-row.podium-1 .rank-name:after{display:none}
+}
