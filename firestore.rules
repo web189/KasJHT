@@ -1,30 +1,13 @@
 rules_version = '2';
 
-// Aturan Firestore untuk proyek "kasjht" — JHT KAS Adm PRG
+// Aturan Firestore proyek "kasjht" — v5 (setoran bukti transfer + utang saldo)
+// CARA PASANG: Firebase Console > Firestore Database > Rules > tempel seluruh isi file ini > Publish.
 //
-// Model data: 3 dokumen di dalam koleksi "kas"
-//   kas/members    -> { list: [ {id, nama, color, status, sejak, ...}, ... ] }
-//   kas/transaksi  -> { list: [ {id, tgl, admin, shift, btb, bkb, ket, kat}, ... ] }
-//   kas/requests   -> { list: [ {id, tgl, keterangan, nominal, mode, admins, status, ...}, ... ] }
-//
-// Model akses (sesuai fitur di README: tampilan tamu = lihat & ajukan
-// pembelian, dashboard admin = kelola penuh):
-//   - Siapa saja boleh MEMBACA ketiga dokumen (tampilan tamu bersifat transparan).
-//   - "members" & "transaksi": dokumennya boleh DIBUAT siapa saja hanya kalau
-//     BELUM ADA sama sekali (dipakai sekali di boot pertama untuk seeding data
-//     awal dari kode). Setelah dokumen ada, mengUBAH/menghapus wajib admin
-//     login (Firebase Authentication) — tamu tidak bisa mengubah kas/anggota.
-//   - "requests" boleh ditulis oleh siapa saja, karena tamu memang boleh
-//     mengajukan pembelian dari halaman publik. Admin (login) yang men-ACC/tolak
-//     juga menulis ke dokumen yang sama.
-//     Catatan keamanan: karena seluruh array pengajuan disimpan dalam SATU
-//     dokumen, rule ini tidak bisa membedakan "menambah pengajuan baru" vs
-//     "mengubah/menghapus pengajuan orang lain" hanya lewat Security Rules biasa.
-//     Untuk aplikasi kas kelompok kecil yang saling percaya, ini cukup wajar.
-//     Kalau ke depan butuh proteksi lebih ketat (mis. publik), pertimbangkan
-//     restrukturisasi "requests" jadi 1 dokumen per pengajuan (sub-collection)
-//     supaya create/update/delete bisa diberi rule terpisah.
-
+// Dokumen lama (members, transaksi, requests, arisan) TIDAK diubah perilakunya.
+// Tambahan v5:
+//   kas/payments  -> {items:{id:{...}}}  tamu hanya boleh MENAMBAH 1 setoran baru; ubah/hapus = admin
+//   kas/loans     -> {list:[...]}        baca publik, tulis admin (utang saldo antar anggota)
+//   proofs/{id}   -> {img,t,member}      foto bukti WebP: tamu hanya boleh membuat, HANYA ADMIN yang boleh membaca
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -34,8 +17,6 @@ service cloud.firestore {
 
     match /kas/members {
       allow read: if true;
-      // Boleh dibuat siapa saja HANYA kalau dokumen belum ada (seed pertama kali
-      // saat app dibuka pertama sebelum ada data). Setelah ada, ubah/hapus wajib admin.
       allow create: if !exists(/databases/$(database)/documents/kas/members);
       allow update, delete: if isAdmin();
     }
@@ -48,12 +29,43 @@ service cloud.firestore {
 
     match /kas/requests {
       allow read: if true;
-      allow write: if true; // tamu bisa mengajukan; admin mem-ACC/tolak
+      allow write: if true; // tamu mengajukan; admin ACC/tolak
     }
 
     match /kas/arisan {
       allow read: if true;
-      allow write: if true; // tamu bisa daftar arisan; admin buka batch/ACC/kocok
+      allow write: if true;
+    }
+
+    // ---- v5: utang saldo (hanya admin yang menulis) ----
+    match /kas/loans {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ---- v5: setoran anggota ----
+    match /kas/payments {
+      allow read: if true;
+      // dokumen pertama kali dibuat: harus berisi hanya peta "items"
+      allow create: if request.resource.data.keys().hasOnly(['items'])
+                    && request.resource.data.items.keys().size() <= 1;
+      // tamu: hanya boleh menambah 1 item baru, tidak mengubah / menghapus item lain
+      allow update: if isAdmin()
+                    || (request.resource.data.keys().hasOnly(['items'])
+                        && request.resource.data.items.diff(resource.data.items).changedKeys().size() == 0
+                        && request.resource.data.items.diff(resource.data.items).removedKeys().size() == 0
+                        && request.resource.data.items.diff(resource.data.items).addedKeys().size() <= 1);
+      allow delete: if isAdmin();
+    }
+
+    // ---- v5: foto bukti transfer (privat) ----
+    match /proofs/{id} {
+      allow read: if isAdmin();
+      allow create: if !exists(/databases/$(database)/documents/proofs/$(id))
+                    && request.resource.data.keys().hasOnly(['img', 't', 'member'])
+                    && request.resource.data.img is string
+                    && request.resource.data.img.size() < 700000;
+      allow update, delete: if isAdmin();
     }
 
     // Blokir semua koleksi/dokumen lain secara default.

@@ -540,3 +540,57 @@ html body .rank-row.podium-1 .rank-name:after{content:"JUARA 1";flex:none;margin
 @media (max-width:640px){
   html body .rank-row.podium-1 .rank-name:after{display:none}
 }
+
+/* =====================================================================
+   FIX v4 — Tabel Excel Real Time (HP & PC)
+   Masalah: aturan "11. TABEL" di atas (tinggi sel 48px, garis bawah tiap sel,
+   font-size nomor 12.5px, border kotak pembungkus) menimpa layout KARTU HP
+   (table.excel-cards, <=760px) sehingga nomor baris menimpa avatar, muncul
+   garis di bawah tiap sel, ada kotak bersarang dan baris terpotong.
+   Di bawah: kartu HP didefinisikan ulang penuh (spesifisitas lebih tinggi).
+   ===================================================================== */
+@media (max-width:760px){
+  html body .panel-ledger .excel-wrap{
+    border:0;border-radius:0;background:transparent;overflow-x:hidden;overflow-y:auto;
+    overscroll-behavior:contain;padding:0}
+  html body table.excel-cards,
+  html body table.excel-cards tbody{display:block;width:100%;min-width:0}
+  html body table.excel-cards thead{display:none}
+  html body table.excel-cards tbody tr{
+    display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:4px 10px;
+    position:relative;overflow:hidden;box-sizing:border-box;
+    margin:0 0 10px;padding:13px 14px 13px 18px;
+    background:var(--bg-elev-2);border:1px solid var(--m-line);border-radius:16px}
+  html body table.excel-cards tbody tr:last-child{margin-bottom:0}
+  html body table.excel-cards tbody tr:hover{background:var(--bg-elev-2)}
+  html body table.excel-cards tbody td{
+    display:block;height:auto;min-width:0;margin:0;padding:0;border:0;background:transparent;
+    white-space:normal;color:var(--ink)}
+  /* batang warna anggota (border-left inline dari JS) — nomor urut disembunyikan */
+  html body table.excel-cards tbody td.col-no{
+    position:absolute;left:0;top:0;bottom:0;width:4px;height:auto;padding:0;margin:0;
+    font-size:0;line-height:0;letter-spacing:0;color:transparent;overflow:hidden;
+    background:transparent!important;border-top:0;border-right:0;border-bottom:0}
+  html body table.excel-cards tbody td:nth-child(2){
+    grid-area:2/1/auto/3;font-size:13px;color:var(--ink-faint);white-space:nowrap}
+  html body table.excel-cards tbody td.col-name{
+    grid-area:1/1/auto/4;display:flex;align-items:center;min-width:0;font-size:15px;font-weight:700}
+  html body table.excel-cards td.col-name .avatar-mini{flex:none}
+  html body table.excel-cards tbody td:nth-child(4){grid-area:2/3;justify-self:start;align-self:center}
+  html body table.excel-cards tbody td.col-amt{grid-area:1/4/3;align-self:center;justify-self:end;text-align:right}
+  html body table.excel-cards tbody td.col-ket{
+    grid-area:3/1/auto/-1;margin-top:4px;padding-top:8px;max-width:none;overflow:visible;text-overflow:clip;
+    border-top:1px dashed var(--m-line);font-size:13px;line-height:1.4;color:var(--ink-soft);
+    overflow-wrap:anywhere}
+  html body table.excel-cards tbody td.col-ket.is-empty{display:none}
+  html body table.excel-cards .amt-pill{min-width:0;padding:7px 12px;font-size:13.5px;white-space:nowrap}
+  html body table.excel-cards .tx-shift-chip{white-space:nowrap}
+}
+
+/* PC / tablet lebar (>=761px): tabel penuh, kolom rapi, header menempel */
+@media (min-width:761px){
+  html body .panel-ledger .excel-wrap{overflow-x:auto;overflow-y:auto}
+  html body table.excel:not(.excel-cards){width:100%;min-width:720px;border-collapse:separate;border-spacing:0}
+  html body table.excel:not(.excel-cards) thead th{position:sticky;top:0;z-index:2}
+  html body table.excel:not(.excel-cards) td.col-ket{max-width:none;overflow:visible;text-overflow:clip}
+}
