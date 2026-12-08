@@ -959,24 +959,38 @@ function renderPengajuanPage(){const a=state.pengajuan,e=activeMembers(),t=a.pat
       </table>
       </div>
     </div>
-  `}function openModal(a){document.getElementById("modalBody").innerHTML=a,document.getElementById("modalOverlay").classList.add("open")}function closeModal(){document.getElementById("modalOverlay").classList.remove("open")}function txFormModal(a){const e=!!a,t=DB.members.map(i=>i.id),n=a&&a.bkb>0?"keluar":"masuk",s=a?a.bkb>0?a.bkb:a.btb:0;return`
-    <div class="modal-head"><h3>${e?"Ubah":"Tambah"} Transaksi</h3><button class="icon-btn" id="modalClose">&times;</button></div>
-    <div class="field"><label>Tanggal</label><input type="date" id="txTgl" value="${a?.tgl||new Date().toISOString().slice(0,10)}"></div>
-    <div class="form-row2">
-      <div class="field"><label>Admin</label><select id="txAdmin">${t.map(i=>`<option value="${i}" ${a?.admin===i?"selected":""}>${nameOf(i)}</option>`).join("")}</select></div>
-      <div class="field"><label>Shift</label><select id="txShift">${["Non Shift","Shift 1","Shift 2","Shift 3"].map(i=>`<option ${(a?.shift||"Non Shift")===i?"selected":""}>${i}</option>`).join("")}</select></div>
+  `}function openModal(a){document.getElementById("modalBody").innerHTML=a,document.getElementById("modalOverlay").classList.add("open")}function closeModal(){document.getElementById("modalOverlay").classList.remove("open")}function txPick(b,id,v){const s=document.getElementById(id);if(!s)return;s.value=v;b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));if(id==="txJenis"){const m=b.closest(".tx-form");m&&m.setAttribute("data-jenis",v)}}
+function txAdd(n){const el=document.getElementById("txJumlah");if(!el)return;el.value=(Number(el.value)||0)+n;el.dispatchEvent(new Event("input"))}
+function txFormModal(a){const e=!!a,jenis=a&&a.bkb>0?"keluar":"masuk",amt=a?a.bkb>0?a.bkb:a.btb:"",shift=a?.shift||"Non Shift",
+list=DB.members.filter(m=>m.status==="active"||(a&&m.id===a.admin)),
+sel=a?.admin||(list[0]&&list[0].id),
+shifts=["Non Shift","Shift 1","Shift 2","Shift 3"],
+quick=[[5000,"+5rb"],[10000,"+10rb"],[20000,"+20rb"],[50000,"+50rb"]];
+return`
+    <div class="tx-form" data-jenis="${jenis}">
+    <div class="modal-head"><div><h3>${e?"Ubah":"Tambah"} Transaksi</h3><p class="tx-sub">${e?"Perbarui data catatan kas.":"Catat uang masuk atau keluar."}</p></div><button class="icon-btn" id="modalClose" aria-label="Tutup">&times;</button></div>
+    <div class="tx-seg" role="group" aria-label="Jenis transaksi">
+      <button type="button" class="tx-seg-b in ${jenis==="masuk"?"on":""}" onclick="txPick(this,'txJenis','masuk')">${icon("plus")}<span>Kas Masuk</span></button>
+      <button type="button" class="tx-seg-b out ${jenis==="keluar"?"on":""}" onclick="txPick(this,'txJenis','keluar')"><span class="tx-minus">&minus;</span><span>Kas Keluar</span></button>
+    </div>
+    <select id="txJenis" hidden><option value="masuk" ${jenis==="masuk"?"selected":""}>Kas Masuk</option><option value="keluar" ${jenis==="keluar"?"selected":""}>Kas Keluar</option></select>
+    <div class="field tx-amount"><label for="txJumlah">Jumlah</label>
+      <div class="tx-money"><span>Rp</span><input type="number" inputmode="numeric" min="0" id="txJumlah" value="${amt||""}" placeholder="0"></div>
+      <div class="tx-quick">${quick.map(q=>`<button type="button" onclick="txAdd(${q[0]})">${q[1]}</button>`).join("")}<button type="button" class="clr" onclick="document.getElementById('txJumlah').value=''">Hapus</button></div>
     </div>
     <div class="form-row2">
-      <div class="field"><label>Jenis</label><select id="txJenis">
-        <option value="masuk" ${n==="masuk"?"selected":""}>Kas Masuk</option>
-        <option value="keluar" ${n==="keluar"?"selected":""}>Kas Keluar</option>
-      </select></div>
-      <div class="field"><label>Jumlah (Rp)</label><input type="number" id="txJumlah" value="${s||0}"></div>
+      <div class="field"><label for="txAdmin">Admin / penyetor</label><select id="txAdmin">${list.map(m=>`<option value="${m.id}" ${m.id===sel?"selected":""}>${escapeHtml(m.nama)}${m.status!=="active"?" (nonaktif)":""}</option>`).join("")}</select></div>
+      <div class="field"><label for="txTgl">Tanggal</label><input type="date" id="txTgl" value="${a?.tgl||new Date().toISOString().slice(0,10)}"></div>
     </div>
-    <div class="field"><label>Keterangan</label><input type="text" id="txKet" placeholder="mis. Beli pulpen 4 box (kosongkan jika tidak ada)" value="${a?escapeHtml(a.ket):""}"></div>
+    <div class="field"><label>Shift</label>
+      <div class="tx-chips">${shifts.map(x=>`<button type="button" class="${x===shift?"on":""}" onclick="txPick(this,'txShift','${x}')">${x}</button>`).join("")}</div>
+      <select id="txShift" hidden>${shifts.map(x=>`<option ${x===shift?"selected":""}>${x}</option>`).join("")}</select>
+    </div>
+    <div class="field"><label for="txKet">Keterangan <span class="tx-opt">(opsional)</span></label><input type="text" id="txKet" placeholder="mis. Beli pulpen 4 box" value="${a?escapeHtml(a.ket):""}"></div>
     <div class="modal-actions">
       <button class="btn" id="modalClose2">Batal</button>
       <button class="btn btn-primary" id="txSave">${icon("plus")}<span>${e?"Simpan Perubahan":"Simpan Transaksi"}</span></button>
+    </div>
     </div>
   `}function memberFormModal(a){const e=!!a;return`
     <div class="modal-head"><h3>${e?"Ubah":"Tambah"} Anggota</h3><button class="icon-btn" id="modalClose">&times;</button></div>

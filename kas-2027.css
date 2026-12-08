@@ -1,0 +1,99 @@
+/* =====================================================================
+   KAS JHT — lapisan desain 2027 (dimuat paling akhir)
+   Tanpa backdrop-filter / color-mix, aman untuk Chrome 109 (Windows 7).
+   ===================================================================== */
+:root{--k-r:22px;--k-r-sm:14px;--k-glow:rgba(var(--p-gold-rgb,230,191,106),.22)}
+
+/* ---------- 1. PERBAIKAN: kolom kiri kosong di halaman Bayar (PC) ----------
+   Aturan beranda ".hero:has(.hero-grid)" ikut mengenai halaman Bayar dan
+   mengubah .hero jadi grid 2 kolom -> judul terdorong ke bawah.        */
+body .hero:has(.pay-grid),body .hero:has(.pay-grid):has(.hero-grid){display:block!important}
+
+/* ---------- 2. Latar & kartu: lebih lapang, lembut, premium ---------- */
+body{background-image:
+  radial-gradient(900px 420px at 12% -8%,rgba(var(--p-gold-rgb,230,191,106),.10),transparent 70%),
+  radial-gradient(800px 380px at 100% 0%,rgba(47,103,214,.08),transparent 70%)}
+body .pg-card,body .panel{border-radius:var(--k-r)}
+body .pg-card{position:relative;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 22px 40px -28px rgba(0,0,0,.55)}
+body .pg-card-head{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--m-line,var(--border))}
+body .pg-card-head-icon{border-radius:14px;width:42px;height:42px}
+
+/* ---------- 3. Halaman Bayar: judul + langkah + 2 kolom ---------- */
+.hero:has(.pay-grid) h1{font-size:clamp(34px,4.2vw,56px);letter-spacing:-.045em;margin:6px 0 0}
+.hero:has(.pay-grid) .hero-eyebrow{display:inline-flex;margin:14px 0 0;padding:5px 12px;border-radius:999px;
+  background:rgba(var(--p-gold-rgb,230,191,106),.12);border:1px solid rgba(var(--p-gold-rgb,230,191,106),.35);
+  color:var(--p-gold,#e6bf6a);font-size:12.5px;font-weight:700;letter-spacing:.02em;max-width:none}
+.hero:has(.pay-grid) .hero-sub{max-width:62ch;margin:12px 0 0;font-size:15.5px;line-height:1.6;color:var(--ink-soft)}
+.hero:has(.pay-grid) .back-link{margin-bottom:6px}
+.pay-grid{margin-top:26px;gap:20px}
+@media (min-width:900px){
+  .pay-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px}
+  .pay-b{align-self:start;margin-top:0!important}
+}
+@media (min-width:1280px){.pay-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px}}
+.pay-chip{padding:10px 16px;border-radius:12px;font-size:14px}
+.pay-chip.active{box-shadow:0 8px 18px -10px var(--p-gold,#e6bf6a)}
+.field-money{border-radius:14px}
+.bank-card{border-radius:26px;padding:24px 26px 26px;box-shadow:0 26px 44px -26px rgba(28,66,143,.95),0 0 0 1px rgba(255,255,255,.08) inset}
+.bank-no{letter-spacing:.04em;white-space:nowrap}
+@media (max-width:1100px) and (min-width:900px){.bank-no{font-size:clamp(26px,3.4vw,34px)}}
+.kx-pcard{border-radius:18px}
+
+/* ---------- 4. HP: bilah bawah & kartu lebih rapat ---------- */
+@media (max-width:640px){
+  body .hero:has(.pay-grid) h1{font-size:34px}
+  .pay-grid{gap:14px;margin-top:20px}
+  .pay-b{position:static}
+  body .pg-card{padding:18px 16px;border-radius:20px}
+  .bank-card{padding:20px}
+  /* admin: keadaan kosong tidak boleh makan setengah layar */
+  body .empty-row,body .empty{padding:14px 12px!important;min-height:0!important;font-size:14px}
+  body .panel{padding:16px}
+  body .panel-head h3{font-size:19px}
+}
+
+/* ---------- 5. Form Tambah/Ubah Transaksi ---------- */
+.modal:has(.tx-form){width:min(520px,calc(100vw - 24px));padding:22px 22px 20px;border-radius:26px}
+.tx-form .modal-head{align-items:flex-start;margin-bottom:16px}
+.tx-form .modal-head h3{font-size:22px;letter-spacing:-.02em;margin:0}
+.tx-sub{margin:3px 0 0;font-size:13px;color:var(--ink-soft)}
+.tx-form .field{margin-bottom:14px}
+.tx-form .field>label{display:block;margin-bottom:7px;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.tx-opt{font-weight:500;color:var(--ink-faint)}
+.tx-form input,.tx-form select{min-height:46px;border-radius:14px;font-size:16px}
+.tx-form .form-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:340px){.tx-form .form-row2{grid-template-columns:1fr}}
+
+.tx-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin-bottom:16px;border-radius:18px;
+  background:var(--bg-elev-2);border:1px solid var(--m-line,var(--border))}
+.tx-seg-b{appearance:none;cursor:pointer;font:inherit;font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;border:0;border-radius:13px;background:transparent;color:var(--ink-soft);transition:background-color .18s,color .18s,box-shadow .18s}
+.tx-seg-b svg{width:17px;height:17px}.tx-minus{font-size:20px;line-height:1;font-weight:800}
+.tx-seg-b.in.on{background:rgba(var(--p-up-rgb,47,210,154),.18);color:var(--p-up,#2fd29a);box-shadow:0 0 0 1.5px rgba(var(--p-up-rgb,47,210,154),.55) inset}
+.tx-seg-b.out.on{background:rgba(var(--p-dn-rgb,255,107,107),.16);color:var(--p-dn,#ff6b6b);box-shadow:0 0 0 1.5px rgba(var(--p-dn-rgb,255,107,107),.55) inset}
+
+.tx-money{display:flex;align-items:center;border-radius:16px;background:var(--bg);border:1.5px solid var(--m-line,var(--border));transition:border-color .15s,box-shadow .15s}
+.tx-money:focus-within{border-color:var(--p-gold,#e6bf6a);box-shadow:0 0 0 4px var(--k-glow)}
+.tx-money span{padding:0 4px 0 16px;font-weight:800;font-size:18px;color:var(--ink-faint)}
+.tx-money input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;
+  font-family:var(--font-display);font-size:28px!important;font-weight:800;min-height:58px;padding:0 16px 0 6px;color:var(--ink)}
+.tx-form[data-jenis="masuk"] .tx-money input{color:var(--p-up,#2fd29a)}
+.tx-form[data-jenis="keluar"] .tx-money input{color:var(--p-dn,#ff6b6b)}
+.tx-quick,.tx-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tx-chips{margin-top:0}
+.tx-quick button,.tx-chips button{appearance:none;cursor:pointer;font:inherit;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:999px;
+  color:var(--ink-soft);background:var(--bg-elev-2);border:1px solid var(--m-line,var(--border));transition:transform .12s,border-color .15s}
+.tx-quick button:active,.tx-chips button:active{transform:scale(.96)}
+.tx-quick .clr{margin-left:auto;background:transparent;color:var(--ink-faint)}
+.tx-chips button.on{color:var(--p-on-gold,#2b1700);border-color:transparent;background:linear-gradient(180deg,var(--p-gold-hi,#f7dea0),var(--p-gold,#e6bf6a))}
+.tx-form .modal-actions{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:6px}
+.tx-form .modal-actions .btn{min-height:50px;justify-content:center;border-radius:15px}
+@media (max-width:640px){
+  .modal:has(.tx-form){width:calc(100vw - 20px);max-height:calc(100dvh - 24px);overflow:auto;padding:18px 16px}
+}
+:focus-visible{outline:2px solid var(--p-gold,#e6bf6a);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.tx-money input::-webkit-outer-spin-button,.tx-money input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.tx-money input{-moz-appearance:textfield}
+.tx-quick button{padding:8px 12px}
+.tx-quick .clr{margin-left:0}
