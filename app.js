@@ -184,7 +184,6 @@ function renderGuest(){const a=totals(DB.tx),e=depositRanking(),t=Math.max(...e.
 
       <div class="panel" style="margin-top:16px;">
         <div class="panel-head"><h3>${icon("trophy")}Peringkat Setoran Anggota</h3><span class="hint">urut dari yang paling rajin setor</span></div>
-        ${kxRankBanner()}
         <div class="rank-list">
           ${e.length?e.map((n,s)=>{const i=memberById(n.id),r=Math.max(4,n.total/t*100),o=i&&i.status==="off";return`
             <div class="rank-row ${o?"off-member":""} ${s<3?"podium podium-"+(s+1):""}" data-member="${n.id}" style="--i:${s};--m-color:${colorOf(n.id)};--target-width:${r}%;">
@@ -1423,7 +1422,7 @@ approveRequest=function(a){const e=DB.requests.find(s=>s.id===a);if(!e||e.status
   toast(newLoans.length?`Pengajuan disetujui — ${newLoans.length} pinjaman saldo tercatat`:"Pengajuan disetujui & tercatat di kas keluar")};
 const _kxReq=reqCardHtml;reqCardHtml=function(a,e){const h=_kxReq(a,e),b=kxReqLoanBlock(a,e);if(!b)return h;const i=h.indexOf('<div class="req-actions">'),j=i>=0?i:h.lastIndexOf("</div>");return h.slice(0,j)+b+h.slice(j)};
 const _kxDash=secDashboard;secDashboard=function(){return kxAdminBanner()+_kxDash()};
-const _kxExcel=excelPanelHtml;excelPanelHtml=function(a){const h=_kxExcel(a);if(a)return h;const n=kxLedgerNotice();if(!n)return h;const i=[h.indexOf('<div class="export-row">'),h.indexOf('<div class="ledger-filter-collapse')].filter(x=>x>=0).sort((x,y)=>x-y)[0];return i===void 0?h:h.slice(0,i)+n+h.slice(i)};
+const _kxExcel=excelPanelHtml;excelPanelHtml=function(a){const h=_kxExcel(a);if(a)return h;return h;const n="";const i=[h.indexOf('<div class="export-row">'),h.indexOf('<div class="ledger-filter-collapse')].filter(x=>x>=0).sort((x,y)=>x-y)[0];return i===void 0?h:h.slice(0,i)+n+h.slice(i)};
 renderRiwayatPage=function(){const t=state.rwTab||"pengajuan";return`
   ${topbar()}
   <div class="container">
