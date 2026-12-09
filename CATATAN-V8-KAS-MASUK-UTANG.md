@@ -18,3 +18,15 @@ padahal Rian masih berutang Rp28.833 ke Budiyansyah.
 ## Memperbaiki data lama (Rian Rp6.000 hari ini)
 Login admin > Transaksi > Edit baris Rian 09 Des 2026 > Simpan > konfirmasi "Lanjutkan".
 Baris itu otomatis diganti menjadi pelunasan ke Budiyansyah.
+
+# v9 — Perbaikan tampilan HP
+- Tabel Excel Real Time: pembungkus tabel tidak lagi menjadi area scroll sendiri di HP (<=760px),
+  jadi geseran jari langsung menggulung halaman, tidak "terkunci" di dalam tabel.
+- Menu Transaksi admin di HP: baris tampil sebagai kartu; tombol Ubah dan Hapus (berlabel, tinggi 44px)
+  ada di bawah tiap kartu, tidak lagi tersembunyi di kolom kanan.
+- Ruang bawah ditambah agar kartu terakhir tidak tertutup bilah navigasi.
+
+# v10 — Tabel Excel Real Time di HP: tampilan awal ringkas
+- HP (<=760px): pilihan "3 Transaksi" (tampilan awal), "9 Transaksi", dan "Buka Semua". Yang tampil adalah transaksi terbaru.
+- PC tetap 5 / 10 / 15 / Semua Data.
+- Berlaku untuk halaman publik dan menu Transaksi admin.

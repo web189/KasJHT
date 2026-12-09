@@ -204,7 +204,7 @@ function renderGuest(){const a=totals(DB.tx),e=depositRanking(),t=Math.max(...e.
     </div>
   </div>
   <footer class="site-footer">Website dan sistem developer <a href="https://benyoriki.com" target="_blank" rel="noopener noreferrer">benyoriki.com</a></footer>
-  `}function getFilteredTxList(a){const e=a?state.adminTxFilter:state.guestTxFilter;let t=[...DB.tx].sort((n,s)=>n.tgl.localeCompare(s.tgl)||(n.createdAt||0)-(s.createdAt||0)||n.id.localeCompare(s.id));return e==="masuk"?t=t.filter(n=>n.btb>0):e==="keluar"&&(t=t.filter(n=>n.bkb>0)),filterList(t)}function excelPanelHtml(a){const e=getFilteredTxList(a),t=a?state.adminTxFilter:state.guestTxFilter,n=a?"a":"g",s=!a&&!isDesktopWidth(),i=s?96:56,r=s?0:48,o=state.viewRows==="all"?null:r+Number(state.viewRows)*i,l=!a,u=!l||state.guestFilterOpen,d=`
+  `}function getFilteredTxList(a){const e=a?state.adminTxFilter:state.guestTxFilter;let t=[...DB.tx].sort((n,s)=>n.tgl.localeCompare(s.tgl)||(n.createdAt||0)-(s.createdAt||0)||n.id.localeCompare(s.id));return e==="masuk"?t=t.filter(n=>n.btb>0):e==="keluar"&&(t=t.filter(n=>n.bkb>0)),filterList(t)}function excelPanelHtml(a){const e=getFilteredTxList(a),t=a?state.adminTxFilter:state.guestTxFilter,n=a?"a":"g",s=!a&&!isDesktopWidth(),i=s?96:56,r=s?0:48,mob=!isDesktopWidth(),eff=kxEffRows(),o=mob||eff==="all"?null:r+Number(eff)*i,l=!a,u=!l||state.guestFilterOpen,d=`
       <div class="sheet-tabs" id="${n}TypeFilter" style="margin-bottom:10px;">
         <button class="sheet-tab ${t==="all"?"active":""}" data-type="all">Semua</button>
         <button class="sheet-tab ${t==="masuk"?"active":""}" data-type="masuk">Kas Masuk</button>
@@ -217,10 +217,7 @@ function renderGuest(){const a=totals(DB.tx),e=depositRanking(),t=Math.max(...e.
       </div>
       <div class="rows-toggle" id="${n}RowsFilter">
         <span class="rows-toggle-label">Tampilkan:</span>
-        <button class="sheet-tab ${String(state.viewRows)==="5"?"active":""}" data-rows="5">5 Data</button>
-        <button class="sheet-tab ${String(state.viewRows)==="10"?"active":""}" data-rows="10">10 Data</button>
-        <button class="sheet-tab ${String(state.viewRows)==="15"?"active":""}" data-rows="15">15 Data</button>
-        <button class="sheet-tab ${state.viewRows==="all"?"active":""}" data-rows="all">Semua</button>
+        ${kxRowsButtons(eff,mob)}
       </div>
   `;return`
     <div class="panel panel-ledger">
@@ -234,11 +231,18 @@ function renderGuest(){const a=totals(DB.tx),e=depositRanking(),t=Math.max(...e.
         <button class="btn btn-sm export-btn" id="${n}ExportPdf">${icon("file-pdf")}<span>PDF</span></button>
       </div>`:""}
       ${l?`<div class="ledger-filter-collapse ${u?"open":""}" id="ledgerFilterCollapse">${d}</div>`:d}
-      ${excelTableHtml(e,a,o)}
+      ${excelTableHtml(mob&&eff!=="all"?e.slice(-Number(eff)):e,a,o,mob&&eff!=="all"?Math.max(0,e.length-Number(eff)):0)}
     </div>
-  `}function excelTableHtml(a,e,t){return a.length?`
+  `}/* ---------- Tabel Excel Real Time: pilihan jumlah baris ----------
+   HP (<=760px): 3 transaksi (awal) / 9 transaksi / buka semua. PC: 5 / 10 / 15 / Semua. */
+function kxEffRows(){const v=state.viewRows,mob=!isDesktopWidth();
+  if(mob)return v===3||v===9||v==="all"?v:3;
+  return v==="all"||v===5||v===10||v===15?v:(window.innerWidth>=1280?15:window.innerWidth>=1100?10:5)}
+function kxRowsButtons(eff,mob){const o=mob?[[3,"3 Transaksi"],[9,"9 Transaksi"],["all","Buka Semua"]]:[[5,"5 Data"],[10,"10 Data"],[15,"15 Data"],["all","Semua"]];
+  return o.map(x=>`<button class="sheet-tab ${eff===x[0]?"active":""}" data-rows="${x[0]}">${x[1]}</button>`).join("")}
+function excelTableHtml(a,e,t,off){return a.length?`
   <div class="excel-wrap" style="${t===void 0?"":t===null?"max-height:none;":`max-height:${t}px;`}">
-    <table class="excel${e?"":" excel-cards"}">
+    <table class="excel${e?" excel-admin":" excel-cards"}">
       <thead>
         <tr>
           <th class="col-no">No</th>
@@ -253,13 +257,13 @@ function renderGuest(){const a=totals(DB.tx),e=depositRanking(),t=Math.max(...e.
       <tbody>
         ${a.map((s,i)=>{const r=s.btb>0,o=r?s.btb:s.bkb;return`
           <tr>
-            <td class="col-no" style="border-left:3px solid ${colorOf(s.admin)};">${i+1}</td>
+            <td class="col-no" style="border-left:3px solid ${colorOf(s.admin)};">${i+1+(off||0)}</td>
             <td>${fmtDateShort(s.tgl)}</td>
             <td class="col-name"><span class="avatar-mini" style="background:${avatarBg(colorOf(s.admin))}">${initials(nameOf(s.admin))}</span>${nameOf(s.admin)}</td>
             <td><span class="tx-shift-chip">${s.shift||"Non Shift"}</span></td>
             <td class="col-amt"><span class="amt-pill ${r?"in":"out"} ${e?"":"money-blur"}">${r?"\u2191":"\u2193"} ${moneyDual(o)}</span></td>
             <td class="col-ket${s.ket?"":" is-empty"}">${kxKetHtml(s)}</td>
-            ${e?`<td class="col-no"><button class="icon-btn sm" data-edit="${s.id}" title="Ubah">${icon("edit")}</button><button class="icon-btn sm" style="color:var(--rust);" data-del="${s.id}" title="Hapus">${icon("trash")}</button></td>`:""}
+            ${e?`<td class="col-no col-act"><button class="icon-btn sm" data-edit="${s.id}" title="Ubah">${icon("edit")}<span class="act-lbl">Ubah</span></button><button class="icon-btn sm" style="color:var(--rust);" data-del="${s.id}" title="Hapus">${icon("trash")}<span class="act-lbl">Hapus</span></button></td>`:""}
           </tr>`}).join("")}
       </tbody>
     </table>

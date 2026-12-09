@@ -97,3 +97,59 @@ body .pg-card-head-icon{border-radius:14px;width:42px;height:42px}
 .tx-money input{-moz-appearance:textfield}
 .tx-quick button{padding:8px 12px}
 .tx-quick .clr{margin-left:0}
+
+/* ===== v9 — HP: Tabel Excel tidak lagi "menjebak" geseran layar + tombol Ubah/Hapus admin terlihat ===== */
+@media (max-width:760px){
+  /* 1) pembungkus tabel bukan area scroll sendiri: geser layar langsung menggulung halaman */
+  html body .panel-ledger .excel-wrap{max-height:none!important;overflow:visible!important;overscroll-behavior:auto}
+  html body .excel-wrap{max-height:none!important}
+}
+/* 2) Admin (menu Transaksi) di HP: baris jadi kartu, tombol Ubah & Hapus di bawah kartu */
+@media (max-width:760px){
+  html body table.excel-admin,
+  html body table.excel-admin tbody{display:block;width:100%;min-width:0}
+  html body table.excel-admin thead{display:none}
+  html body table.excel-admin tbody tr{
+    display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:4px 10px;
+    position:relative;overflow:hidden;box-sizing:border-box;
+    margin:0 0 10px;padding:13px 14px 13px 18px;
+    background:var(--bg-elev-2);border:1px solid var(--m-line);border-radius:16px}
+  html body table.excel-admin tbody tr:last-child{margin-bottom:0}
+  html body table.excel-admin tbody tr:hover{background:var(--bg-elev-2)}
+  html body table.excel-admin tbody td{
+    display:block;height:auto;min-width:0;margin:0;padding:0;border:0;background:transparent;
+    white-space:normal;color:var(--ink)}
+  /* batang warna anggota (border-left inline dari JS) — nomor urut disembunyikan */
+  html body table.excel-admin tbody td.col-no{
+    position:absolute;left:0;top:0;bottom:0;width:4px;height:auto;padding:0;margin:0;
+    font-size:0;line-height:0;letter-spacing:0;color:transparent;overflow:hidden;
+    background:transparent!important;border-top:0;border-right:0;border-bottom:0}
+  html body table.excel-admin tbody td:nth-child(2){
+    grid-area:2/1/auto/3;font-size:13px;color:var(--ink-faint);white-space:nowrap}
+  html body table.excel-admin tbody td.col-name{
+    grid-area:1/1/auto/4;display:flex;align-items:center;min-width:0;font-size:15px;font-weight:700}
+  html body table.excel-admin td.col-name .avatar-mini{flex:none}
+  html body table.excel-admin tbody td:nth-child(4){grid-area:2/3;justify-self:start;align-self:center}
+  html body table.excel-admin tbody td.col-amt{grid-area:1/4/3;align-self:center;justify-self:end;text-align:right}
+  html body table.excel-admin tbody td.col-ket{
+    grid-area:3/1/auto/-1;margin-top:4px;padding-top:8px;max-width:none;overflow:visible;text-overflow:clip;
+    border-top:1px dashed var(--m-line);font-size:13px;line-height:1.4;color:var(--ink-soft);
+    overflow-wrap:anywhere}
+  html body table.excel-admin tbody td.col-ket.is-empty{display:none}
+  html body table.excel-admin .amt-pill{min-width:0;padding:7px 12px;font-size:13.5px;white-space:nowrap}
+  html body table.excel-admin .tx-shift-chip{white-space:nowrap}
+
+  html body table.excel-admin tbody td.col-no.col-act{
+    position:static;grid-area:4/1/auto/-1;display:flex;align-items:center;justify-content:flex-end;gap:10px;
+    width:auto;height:auto;margin-top:6px;padding:10px 0 0;border-top:1px dashed var(--m-line);
+    font-size:inherit;line-height:normal;color:inherit;overflow:visible}
+  html body table.excel-admin td.col-act .icon-btn{
+    width:auto;min-width:96px;height:44px;padding:0 16px;gap:8px;display:inline-flex;align-items:center;justify-content:center;
+    border-radius:14px;font-size:14px;font-weight:700}
+  html body table.excel-admin td.col-act .icon-btn svg{width:18px;height:18px}
+  html body table.excel-admin td.col-act .act-lbl{display:inline}
+}
+/* label tombol hanya tampil di HP */
+.act-lbl{display:none}
+/* ruang bawah agar kartu terakhir tidak tertutup bilah navigasi HP */
+@media (max-width:760px){html body .panel-ledger{margin-bottom:96px}}
