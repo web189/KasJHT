@@ -8,7 +8,7 @@
    • Firebase / situs lain TIDAK disentuh (data tetap langsung ke server).
    ES5 — aman untuk Chrome 109 / Windows 7.
    ========================================================================== */
-var VERSION = "k2027v2";
+var VERSION = "k2027v3";
 var APP = "kasjht";
 var SHELL = APP + "-shell-" + VERSION;
 var MEDIA = APP + "-media-v1";
