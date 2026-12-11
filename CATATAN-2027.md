@@ -12,3 +12,8 @@
 - Tombol "Sembunyikan/Tampilkan Semua Nominal": di PC pindah ke samping judul "Tabel Excel Real Time" (kelas .mt-inline); di HP tetap di hero (.mt-hero). Desain saklar emas baru.
 - Menu PC: gaya "dock" (.dnav-dock), badge Live berdenyut, dropdown rata kanan. sw.js VERSION = k2027v6.
 - Judul website: "Kas - JHT Sistem Online Real Time - benyoriki.com" (title, og, twitter, manifest).
+
+# v12 — ringan untuk Windows 7
+- app.js: rupiah(), fmtDate(), fmtDateShort(), avatarBg() kini memakai Intl formatter yang dibuat sekali + cache. Sebelumnya toLocale*String dipanggil ulang tiap baris (paling lambat). Hasil teks sama persis.
+- Ukur (CPU 6x lebih lambat, 210 transaksi): bangun HTML tabel 363ms -> 7ms; render() penuh 693ms -> 227ms.
+- sw.js VERSION = k2027v7.
