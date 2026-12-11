@@ -7,3 +7,8 @@
 
 # Update: banner utang saldo
 - Banner "Pemberitahuan Utang Saldo" dihapus dari Beranda (Tabel Excel Real Time & Peringkat Setoran Anggota). Tetap tampil di Riwayat > tab Utang Saldo. Chip per anggota (Utang saldo / Dipinjam) di peringkat tidak diubah.
+
+# v11
+- Tombol "Sembunyikan/Tampilkan Semua Nominal": di PC pindah ke samping judul "Tabel Excel Real Time" (kelas .mt-inline); di HP tetap di hero (.mt-hero). Desain saklar emas baru.
+- Menu PC: gaya "dock" (.dnav-dock), badge Live berdenyut, dropdown rata kanan. sw.js VERSION = k2027v6.
+- Judul website: "Kas - JHT Sistem Online Real Time - benyoriki.com" (title, og, twitter, manifest).
